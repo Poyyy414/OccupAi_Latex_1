@@ -586,7 +586,7 @@ technical requirements for the mobile application, web dashboard, backend API,
 database, and learning models.
 
 \textbf{Process.} The process covers requirements analysis, system design,
-YOLOv8 integration, virtual slot generation, model training, FastAPI
+YOLOv8 integration, virtual slot generation, model training, Fast API
 development, Flutter and web interface development, database configuration, and
 iterative testing under the Agile development approach.
 
@@ -641,36 +641,6 @@ Specifically, the study addressed the following questions:
     \end{enumerate}
 \end{enumerate}
 
-\section{Objectives of the Study}
-
-The general objective of this study was to design, develop, and evaluate
-OccupAI, a spatio-temporal occupancy detection smart parking system that uses
-YOLOv8-based computer vision and optimized deep learning models to detect
-vehicle presence, generate virtual parking slots, monitor parking availability,
-and provide predictive analytics for Javelleno's Parking Lot at 105
-Pe\~{n}afrancia Avenue, Naga City.
-
-Specifically, the study aimed to:
-
-\begin{enumerate}
-  \item evaluate the technical performance of OccupAI in terms of parking-space
-  detection accuracy, information delivery speed, and system reliability during
-  peak parking periods;
-
-  \item identify and quantify the major parking-related issues experienced by
-  drivers in the study area, particularly search time, inaccurate availability
-  information, and localized congestion caused by parking searches;
-
-  \item determine the effectiveness of the deep learning and spatio-temporal
-  components in predicting parking availability, identifying high-demand
-  periods, improving space utilization, and generating management insights for
-  the parking facility; and
-
-  \item assess user satisfaction with the proposed system in terms of perceived
-  usefulness, usability, information quality, and reduction of parking-search
-  stress.
-\end{enumerate}
-
 \section{Assumptions}
 
 This study is based on the following assumptions:
@@ -694,18 +664,15 @@ system.
 \section{Scope and Delimitation}
 
 The scope of the study covers the design, development, testing, and evaluation of
-OccupAI for Javelleno's Parking Lot, located at 105 Pe\~{n}afrancia Avenue, Naga
-City. The work includes YOLOv8-based vehicle detection, automatic virtual slot
-generation, LSTM forecasting, CNN-GRU with Attention, a Spatio-Temporal
-prediction model, a FastAPI backend, a web dashboard, and a Flutter mobile
-application.
+OccupAI for the parking area at Javelleno's Parking Lot at 105 Pe\~{n}afrancia Avenue, Naga City. The work
+includes YOLOv8-based vehicle detection, automatic virtual slot generation, LSTM
+forecasting, CNN-GRU with Attention, a Spatio-Temporal prediction model, a Fast
+API backend, a web dashboard, and a Flutter mobile application.
 
 The study is delimited to the selected parking facility and does not evaluate
 roadside, public, or multi-site commercial parking areas. Occupancy detection is
-limited to camera-based detection; ground sensors, RFID, and license-plate
-recognition systems are outside the scope. Predictive modeling is based on 276
-days of historical records, which were temporally disaggregated to support hourly
-model training.
+camera-based only; ground sensors, RFID, and our scope only is the car parking lot not the motorcycle parking slot. Predictive modeling is based on 276 days of historical records, which
+were temporally disaggregated to support hourly model training.
 
 \section{Significance of the Study}
 
@@ -809,43 +776,6 @@ City, Philippines. The site was selected because it experiences recurring
 parking demand, limited available space, and operational monitoring challenges,
 and because the facility supported the collection of historical parking records
 needed for the study.
-
-Pe\~{n}afrancia Avenue was also considered an appropriate study setting because
-it is part of an active urban corridor where nearby commercial and institutional
-activities can increase parking demand during specific hours. This made the site
-suitable for evaluating whether camera-based detection, virtual slot generation,
-and spatio-temporal forecasting could support parking management in a localized
-urban environment.
-
-\section{Data Gathering Procedure}
-
-The study used several data-gathering activities to support system development,
-model training, and evaluation. First, historical parking records from the
-selected facility were reviewed to obtain vehicle volume, revenue, date, day of
-week, peak-hour, and vehicle-type information. These records served as the basis
-for describing parking demand and preparing the machine-learning dataset.
-
-Second, the researchers prepared the historical records for model training by
-converting daily parking observations into hourly samples. Time-based,
-lag-based, rolling-window, vehicle-composition, occupancy, pricing, and revenue
-features were generated so that the models could learn both short-term and
-recurring demand patterns.
-
-Third, camera-based observation and prototype testing were used to validate the
-vehicle-detection and virtual-slot workflow. The diorama prototype provided an
-initial controlled environment for checking camera placement, vehicle
-classification, slot generation, and occupancy-state logic before evaluating the
-system under the selected facility context.
-
-Fourth, system performance was measured through repeated testing of the YOLOv8
-detection module, backend API, database logging, administrator dashboard, and
-Flutter mobile application. The tests recorded detection accuracy, update delay,
-response time, frame rate, API stability, and system uptime.
-
-Finally, user and stakeholder feedback was gathered through the research
-instrument and evaluation activities. The feedback was used to assess usability,
-perceived usefulness, information quality, and the practical fit of OccupAI for
-drivers and parking personnel.
 
 \section{Historical Parking Dataset}
 
@@ -1292,7 +1222,7 @@ scores, with a target rating of $\geq 4.0 / 5.0$.
 
 OccupAI uses a client--server structure with separate client, server, and data
 layers. The client layer contains the administrator dashboard and Flutter mobile
-application. The server layer uses Python and FastAPI to coordinate detection
+application. The server layer uses Python and Fast API to coordinate detection
 outputs, requests, authentication, and prediction services. The data layer uses
 Aiven \& Render PostgreSQL storage for user records, occupancy logs, daily
 summaries, and predictive outputs.
@@ -1306,7 +1236,7 @@ summaries, and predictive outputs.
 \textbf{Component} & \textbf{Technology} \\
 \midrule
 Detection Engine   & YOLOv8n (Ultralytics) \\
-Backend API        & Python + FastAPI REST API \\
+Backend API        & Python + Fast REST API \\
 Web Dashboard      & HTML / CSS / JavaScript \\
 Mobile App         & Flutter (Dart) \\
 Database           & Aiven \& Render (PostgreSQL Cloud) \\
@@ -1322,7 +1252,7 @@ Prototype          & Diorama (cardboard + toy vehicles) \\
 The OccupAI prototype was organized into modules so that camera processing,
 prediction, storage, and user interaction could operate as separate but
 connected parts of the system. The technical documentation identifies three
-main backend files: \texttt{backend/main.py} for FastAPI services,
+main backend files: \texttt{backend/main.py} for Fast API services,
 \texttt{yolo\_service/detector.py} for live camera detection, and
 \texttt{backend/slot\_adjuster.py} for demand classification and dynamic slot
 layout adjustment. Table~\ref{tab:system_modules} summarizes the major system
@@ -1543,7 +1473,7 @@ support the AI insights shown on the administrator dashboard.
 
 \subsection{API Workflow and End-to-End Data Flow}
 
-OccupAI uses FastAPI as the coordination layer between the camera detector,
+OccupAI uses Fast API as the coordination layer between the camera detector,
 database, dashboard, and prediction models. The end-to-end workflow follows
 this sequence:
 
@@ -1603,7 +1533,7 @@ the system for usability, practical fit, and relevance to actual parking
 operations.
 
 \textbf{Module Testing.} Individual components were checked separately, including
-the YOLOv8 detection module, virtual slot generation routine, FastAPI
+the YOLOv8 detection module, virtual slot generation routine, Fast API
 endpoints, and database synchronization.
 
 \textbf{Functionality Testing.} Required features were tested to confirm that
@@ -1611,7 +1541,7 @@ real-time availability detection, account functions, and information updates
 worked as intended.
 
 \textbf{Integration Testing.} The full flow was tested from camera input and
-YOLOv8 detection to FastAPI processing, database storage, dashboard display,
+YOLOv8 detection to Fast API processing, database storage, dashboard display,
 and mobile application output.
 
 \textbf{Usability Evaluation.} The Post-Study System Usability Questionnaire
@@ -1634,7 +1564,7 @@ at 5--30 frames per second on standard laptop hardware. The average detection
 cycle took 2.1 seconds, and availability updates remained below the 5-second
 requirement stated in the study objectives \cite{jakkaladiki2023}. The virtual
 slot generation routine identified usable spaces without relying on painted
-ground markings, and the FastAPI REST API remained stable during the test runs.
+ground markings, and the Fast REST API remained stable during the test runs.
 
 System uptime reached 96\%, which is above the 95\% target for peak-period
 operation \cite{atluri2018}. Availability detection also exceeded the required
@@ -2288,7 +2218,7 @@ The YOLOv8 detection engine reads camera frames and classifies parking areas
 using object detection and overlap checks. The \texttt{smart\_fit\_slots()}
 routine then estimates virtual parking slots based on available space and
 vehicle dimensions ($2.3\,\mathrm{m} \times 4.5\,\mathrm{m}$). Results are exposed
-through FastAPI REST endpoints for the dashboard and Flutter application, while
+through Fast REST API endpoints for the dashboard and Flutter application, while
 the database stores accounts, roles, slot layouts, occupancy logs, refresh
 tokens, and administrative records.
 
@@ -2414,130 +2344,28 @@ out after saving session data.
 
 \section{Summary of Findings}
 
-Based on the system testing, historical parking dataset, model training results,
-and prototype evaluation, the following findings were obtained:
-
-\begin{enumerate}
-  \item In terms of system performance, OccupAI met the required response and
-  reliability targets. The YOLOv8n detection module processed parking scenes at
-  5--30 FPS, produced an average detection cycle of 2.1 seconds, and delivered
-  availability updates within the 5-second requirement. The system also reached
-  96\% uptime, exceeding the 95\% target for peak-period operation.
-
-  \item The camera-based detection and virtual slot approach achieved 87.72\%
-  accuracy, exceeding the 85\% target for parking-space availability detection.
-  The confusion matrix showed 444 true negatives, 213 true positives, 18 false
-  positives, and 74 false negatives. This means that the system was generally
-  reliable in identifying free and occupied spaces, although false negatives
-  remain important because they may cause the system to display an occupied
-  space as available.
-
-  \item The historical parking records showed clear demand patterns at the study
-  site. The dataset contained 276 daily records, 35,743 logged vehicles, an
-  average volume of 130 vehicles per day, and total recorded revenue of
-  \textpeso 942,110. Monday was the busiest day, with an average of 144 vehicles,
-  while Saturday was the quietest day, with an average of 85 vehicles. The
-  highest demand occurred from 8:00--9:00 AM, which accounted for about 18\% of
-  the daily traffic volume.
-
-  \item The vehicle distribution confirmed that the study site is strongly
-  motorcycle-dominant. Motorcycles accounted for 94.1\% of recorded entries,
-  while 4-wheel cars and 3-wheel e-bikes accounted for 3.0\% and 2.9\%,
-  respectively. This finding supports the need for a virtual slot strategy
-  because the actual parking layout changes depending on vehicle size and
-  arrangement.
-
-  \item Among the vehicle-count forecasting models, the Spatio-Temporal
-  Dual-Branch model produced the best performance. It achieved 94.7\% accuracy,
-  an $R^2$ value of 0.8809, a MAPE of 12.7\%, an F1-score of 89.9\%, and a
-  73.9\% improvement over the baseline. This result shows that combining
-  temporal demand patterns with spatial and contextual features produced better
-  predictions than using linear or single-sequence models alone.
-
-  \item The LSTM and CNN-GRU with Attention models also performed above the
-  target level, but their results were lower than the Spatio-Temporal model.
-  The LSTM achieved 90.2\% accuracy and an $R^2$ value of 0.8126, while the
-  CNN-GRU with Attention achieved 89.3\% accuracy and an $R^2$ value of 0.7722.
-  The regression baselines performed lower, with Linear Regression and Ridge
-  Regression producing high MAPE values of 39.6\% and 40.1\%. This confirms that
-  the parking demand pattern at the site is nonlinear and requires sequence-aware
-  modeling.
-
-  \item The occupancy, pricing, and revenue models provided additional
-  management insights. The Occupancy LSTM achieved an $R^2$ value of 0.909 and
-  91.53\% accuracy, making it useful for estimating how full the facility is.
-  The Dynamic Pricing Random Forest model achieved 80.34\% accuracy, indicating
-  that it can reproduce the proposed rule-based pricing logic as a
-  decision-support tool. The Revenue LSTM achieved 83.02\% accuracy but had a
-  lower $R^2$ value of 0.232, showing that revenue forecasting is useful for
-  short-term planning but still requires more daily records and external
-  variables.
-
-  \item The seven-day revenue forecast produced a total predicted revenue of
-  \textpeso 22,820. This result can assist the operator in planning staffing,
-  monitoring, and pricing decisions, but it should be treated as a rolling
-  forecast that must be updated when new daily records become available.
-
-  \item The overall prototype demonstrates that OccupAI is technically feasible
-  as a smart parking decision-support system for the selected facility. The
-  system can detect vehicle presence, estimate available spaces without painted
-  markings, store parking logs, generate forecasts, support pricing analysis,
-  and present information through a backend, dashboard, and mobile application.
-  However, broader field deployment, longer live testing, and full user
-  satisfaction evaluation are still needed before large-scale implementation.
-\end{enumerate}
+The findings show that the 105 Pe\~{n}afrancia parking facility has its strongest
+demand on Monday mornings from 8:00--9:00 AM and that motorcycles make up
+94.1\% of recorded entries. The 276 daily records were converted into 3,864
+hourly samples for model training. The YOLOv8-based virtual slot approach also
+identified available spaces without painted slot markings. In system testing,
+the prototype achieved a 2.1-second average response time, 10--30 FPS detection
+throughput, 96\% uptime, and performance results that met or exceeded the study
+thresholds.
 
 \section{Recommendations}
 
 \begin{enumerate}
-  \item The system should undergo a supervised pilot deployment at Javelleno's
-  Parking Lot before it is used for full daily operation. During the pilot,
-  administrators should monitor detection accuracy, false positives, false
-  negatives, response time, uptime, and user feedback so that the system can be
-  adjusted under real operating conditions.
-
-  \item Future versions should collect native hourly occupancy logs directly
-  from the deployed system instead of relying only on temporally disaggregated
-  historical records. Additional variables such as weather, holidays, nearby
-  events, road conditions, vehicle duration of stay, and payment records should
-  also be recorded to improve forecasting and revenue analysis.
-
-  \item The camera-based detection module should be tested using outdoor IP
-  cameras under different lighting, rain, glare, camera-angle, and vehicle
-  arrangement conditions. The system should also store uncertain detections so
-  that administrators can review repeated error cases and improve calibration.
-
-  \item The virtual slot generation module should be recalibrated whenever the
-  parking layout changes. Since the facility is motorcycle-dominant, the system
-  should allow the operator to adjust capacity assumptions, vehicle dimensions,
-  and usable-space boundaries according to actual parking behavior.
-
-  \item The Spatio-Temporal Dual-Branch model should be used as the primary
-  forecasting model for vehicle-count prediction because it produced the best
-  overall performance. However, LSTM, CNN-GRU with Attention, and regression
-  baselines should still be retained for comparison during retraining and future
-  model monitoring.
-
-  \item The dynamic-pricing model should be treated as an advisory tool rather
-  than an automatic price setter. Before actual pricing changes are implemented,
-  the operator should validate whether the recommended rates are fair,
-  acceptable to drivers, and appropriate for local parking regulations and
-  business conditions.
-
-  \item A larger user satisfaction evaluation should be conducted during the
-  pilot deployment. The evaluation should measure driver satisfaction, perceived
-  accuracy of availability information, search-time reduction, interface
-  usability, and parking-search stress using the prepared survey or PSSUQ-based
-  instrument.
-
-  \item After the system becomes stable at the original site, it should be tested
-  in additional high-demand parking areas in Naga City. Multi-site testing will
-  determine whether the model can generalize to other layouts, vehicle mixes,
-  camera positions, and operating conditions.
-
-  \item The Flutter application may be extended with reservation, notification,
-  and route-guidance features only after real-time detection accuracy and
-  availability updates remain stable during live use.
+  \item The facility may proceed with a supervised pilot deployment before
+  expanding the system to daily operations.
+  \item Future work should collect native hourly occupancy logs after deployment
+  to strengthen model training and forecasting accuracy.
+  \item The system should be tested with outdoor IP cameras for more realistic
+  long-term deployment conditions.
+  \item The Flutter application should be extended with slot reservation features
+  once real-time availability remains stable.
+  \item Additional high-demand parking sites in Naga City should be tested to
+  determine whether the approach generalizes beyond the original facility.
 \end{enumerate}
 
 %-----------------------------
