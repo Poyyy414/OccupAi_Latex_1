@@ -1,0 +1,948 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{biyik2021}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=f8e0f3c0872266e828914a54d531461d}{%
+           family={Biyik},
+           familyi={B\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=e95cd4b2823dc7765a7c32116e4c254b}{%
+           family={Abareshi},
+           familyi={A\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=dfb43d3dddeacdd554279c0c04a3e139}{%
+           family={Paz},
+           familyi={P\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=053048b9110cf2ad8e930d5327c3c4c3}{%
+           family={Ruiz},
+           familyi={R\bibinitperiod},
+           given={R.\bibnamedelimi A.},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=97f71549b8426c75fafc29e78a922bfb}{%
+           family={Battulwar},
+           familyi={B\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=7ba4eb9effa94e03676d07aca734764b}{%
+           family={Alozi},
+           familyi={A\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=8c54b293dd1bcd556d12362d06a649a0}{%
+           family={Rashidi},
+           familyi={R\bibinitperiod},
+           given={T.\bibnamedelimi H.},
+           giveni={T\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{8fa5f153854155a5acebd22b7bf51e82}
+      \strng{fullhash}{286472ed58831a8a7cd22206ce2992ba}
+      \strng{fullhashraw}{286472ed58831a8a7cd22206ce2992ba}
+      \strng{bibnamehash}{8fa5f153854155a5acebd22b7bf51e82}
+      \strng{authorbibnamehash}{8fa5f153854155a5acebd22b7bf51e82}
+      \strng{authornamehash}{8fa5f153854155a5acebd22b7bf51e82}
+      \strng{authorfullhash}{286472ed58831a8a7cd22206ce2992ba}
+      \strng{authorfullhashraw}{286472ed58831a8a7cd22206ce2992ba}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Smart Cities}
+      \field{number}{2}
+      \field{title}{Smart parking systems: Reviewing the literature, architecture and ways forward}
+      \field{volume}{4}
+      \field{year}{2021}
+      \field{pages}{623\bibrangedash 642}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.3390/smartcities4020032
+      \endverb
+    \endentry
+    \entry{litman2023}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=a475781db1efc9274ba56c3cf912d098}{%
+           family={Litman},
+           familyi={L\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Victoria Transport Policy Institute}%
+      }
+      \strng{namehash}{a475781db1efc9274ba56c3cf912d098}
+      \strng{fullhash}{a475781db1efc9274ba56c3cf912d098}
+      \strng{fullhashraw}{a475781db1efc9274ba56c3cf912d098}
+      \strng{bibnamehash}{a475781db1efc9274ba56c3cf912d098}
+      \strng{authorbibnamehash}{a475781db1efc9274ba56c3cf912d098}
+      \strng{authornamehash}{a475781db1efc9274ba56c3cf912d098}
+      \strng{authorfullhash}{a475781db1efc9274ba56c3cf912d098}
+      \strng{authorfullhashraw}{a475781db1efc9274ba56c3cf912d098}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Parking management: Strategies, evaluation and planning}
+      \field{type}{techreport}
+      \field{year}{2023}
+      \verb{urlraw}
+      \verb https://vtpi.org/park_man.pdf
+      \endverb
+      \verb{url}
+      \verb https://vtpi.org/park_man.pdf
+      \endverb
+    \endentry
+    \entry{atluri2018}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=fb9d12f7b95a2fb8544239dc6b49caa9}{%
+           family={Atluri},
+           familyi={A\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=aa85631f7dce9d17e438725552c8d424}{%
+           family={Karpatne},
+           familyi={K\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a662108e4098710ee8727851db5c5311}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{29dee5f9203c4ad2f1872a0cece20de3}
+      \strng{fullhash}{29dee5f9203c4ad2f1872a0cece20de3}
+      \strng{fullhashraw}{29dee5f9203c4ad2f1872a0cece20de3}
+      \strng{bibnamehash}{29dee5f9203c4ad2f1872a0cece20de3}
+      \strng{authorbibnamehash}{29dee5f9203c4ad2f1872a0cece20de3}
+      \strng{authornamehash}{29dee5f9203c4ad2f1872a0cece20de3}
+      \strng{authorfullhash}{29dee5f9203c4ad2f1872a0cece20de3}
+      \strng{authorfullhashraw}{29dee5f9203c4ad2f1872a0cece20de3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{ACM Computing Surveys}
+      \field{number}{4}
+      \field{title}{Spatio-temporal data mining: A survey of problems and methods}
+      \field{volume}{51}
+      \field{year}{2018}
+      \field{pages}{83:1\bibrangedash 83:41}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1145/3161602
+      \endverb
+    \endentry
+    \entry{jakkaladiki2023}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=fe12a36f79f52792ee6babba2aa1c4d3}{%
+           family={Jakkaladiki},
+           familyi={J\bibinitperiod},
+           given={S.\bibnamedelimi P.},
+           giveni={S\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=aa29811e751565ab69889b5ab193674f}{%
+           family={Poulova},
+           familyi={P\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=e382d64a6282278d65480057b389f390}{%
+           family={Prazak},
+           familyi={P\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=f8234a77f50b515fad1430f5229965db}{%
+           family={Tesarova},
+           familyi={T\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{9ff2e6eff938790c7fe36ed2692c33e4}
+      \strng{fullhash}{e53622c5fdbdd9f50062e473e5809d92}
+      \strng{fullhashraw}{e53622c5fdbdd9f50062e473e5809d92}
+      \strng{bibnamehash}{9ff2e6eff938790c7fe36ed2692c33e4}
+      \strng{authorbibnamehash}{9ff2e6eff938790c7fe36ed2692c33e4}
+      \strng{authornamehash}{9ff2e6eff938790c7fe36ed2692c33e4}
+      \strng{authorfullhash}{e53622c5fdbdd9f50062e473e5809d92}
+      \strng{authorfullhashraw}{e53622c5fdbdd9f50062e473e5809d92}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Scalable Computing: Practice and Experience}
+      \field{number}{4}
+      \field{title}{Smart parking system: Optimized ensemble deep learning model with {Internet of Things} for smart cities}
+      \field{volume}{24}
+      \field{year}{2023}
+      \field{pages}{1191\bibrangedash 1201}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.12694/scpe.v24i4.2550
+      \endverb
+    \endentry
+    \entry{lin2017survey}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=7f09a91c624cb178c9bfc9493fbd2a2c}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Trista},
+           giveni={T\bibinitperiod}}}%
+        {{hash=2a95e21b9e1864ea29eb6d39aa5bc355}{%
+           family={Rivano},
+           familyi={R\bibinitperiod},
+           given={Herve},
+           giveni={H\bibinitperiod}}}%
+        {{hash=a0a9fb64c89fb93be3b5c5712c6aa607}{%
+           family={Le\bibnamedelima Mouel},
+           familyi={L\bibinitperiod\bibinitdelim M\bibinitperiod},
+           given={Frederic},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{2152a2ae9b902074d55bb850dd6b26b7}
+      \strng{fullhash}{2152a2ae9b902074d55bb850dd6b26b7}
+      \strng{fullhashraw}{2152a2ae9b902074d55bb850dd6b26b7}
+      \strng{bibnamehash}{2152a2ae9b902074d55bb850dd6b26b7}
+      \strng{authorbibnamehash}{2152a2ae9b902074d55bb850dd6b26b7}
+      \strng{authornamehash}{2152a2ae9b902074d55bb850dd6b26b7}
+      \strng{authorfullhash}{2152a2ae9b902074d55bb850dd6b26b7}
+      \strng{authorfullhashraw}{2152a2ae9b902074d55bb850dd6b26b7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Intelligent Transportation Systems}
+      \field{number}{12}
+      \field{title}{A Survey of Smart Parking Solutions}
+      \field{volume}{18}
+      \field{year}{2017}
+      \field{pages}{3229\bibrangedash 3253}
+      \range{pages}{25}
+      \verb{doi}
+      \verb 10.1109/TITS.2017.2685143
+      \endverb
+    \endentry
+    \entry{kumar2023review}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=0407d6bcfa26e886fcd087a8468b9e6d}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Kamlesh},
+           giveni={K\bibinitperiod}}}%
+        {{hash=8335fd82603553a662945994d835888a}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Vijander},
+           giveni={V\bibinitperiod}}}%
+        {{hash=01dae4814345e0818b8a6307b3e7cfd1}{%
+           family={Raja},
+           familyi={R\bibinitperiod},
+           given={Linesh},
+           giveni={L\bibinitperiod}}}%
+        {{hash=e354c41c707142b75b0656d970726128}{%
+           family={Bhagirath},
+           familyi={B\bibinitperiod},
+           given={Swami\bibnamedelima Nisha},
+           giveni={S\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \strng{namehash}{ffed816d277ce4c96727e7b2ddbbaf6e}
+      \strng{fullhash}{85514f38ea5e4cd0337f79299e999d99}
+      \strng{fullhashraw}{85514f38ea5e4cd0337f79299e999d99}
+      \strng{bibnamehash}{ffed816d277ce4c96727e7b2ddbbaf6e}
+      \strng{authorbibnamehash}{ffed816d277ce4c96727e7b2ddbbaf6e}
+      \strng{authornamehash}{ffed816d277ce4c96727e7b2ddbbaf6e}
+      \strng{authorfullhash}{85514f38ea5e4cd0337f79299e999d99}
+      \strng{authorfullhashraw}{85514f38ea5e4cd0337f79299e999d99}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Smart Cities}
+      \field{number}{5}
+      \field{title}{A Review of Parking Slot Types and Their Detection Techniques for Smart Cities}
+      \field{volume}{6}
+      \field{year}{2023}
+      \field{pages}{2639\bibrangedash 2660}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.3390/smartcities6050119
+      \endverb
+    \endentry
+    \entry{dealmeida2015pklot}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=9e81777bd74ee87f0a35f63bfc05963a}{%
+           family={Almeida},
+           familyi={A\bibinitperiod},
+           given={Paulo\bibnamedelimb R.\bibnamedelimi L.},
+           giveni={P\bibinitperiod\bibinitdelim R\bibinitperiod\bibinitdelim L\bibinitperiod},
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+        {{hash=2b35fe3e277d743ec06f7e607c0efc86}{%
+           family={Oliveira},
+           familyi={O\bibinitperiod},
+           given={Luiz\bibnamedelima S.},
+           giveni={L\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=7bf050743aeff9d90476cb5730c4b92e}{%
+           family={Britto\bibnamedelima Jr.},
+           familyi={B\bibinitperiod\bibinitdelim J\bibinitperiod},
+           given={Alceu\bibnamedelima S.},
+           giveni={A\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=a532c62aad67771a95d8a941b874e762}{%
+           family={Silva},
+           familyi={S\bibinitperiod},
+           given={Eunelson\bibnamedelima J.},
+           giveni={E\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=df4244b2633c5e67096c7492ea15582b}{%
+           family={Koerich},
+           familyi={K\bibinitperiod},
+           given={Alessandro\bibnamedelima L.},
+           giveni={A\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{886b51b1d7f1e8f99a41bf8ebea4c982}
+      \strng{fullhash}{c2606e446f8f203fc7a3a113ea06be8d}
+      \strng{fullhashraw}{c2606e446f8f203fc7a3a113ea06be8d}
+      \strng{bibnamehash}{886b51b1d7f1e8f99a41bf8ebea4c982}
+      \strng{authorbibnamehash}{886b51b1d7f1e8f99a41bf8ebea4c982}
+      \strng{authornamehash}{886b51b1d7f1e8f99a41bf8ebea4c982}
+      \strng{authorfullhash}{c2606e446f8f203fc7a3a113ea06be8d}
+      \strng{authorfullhashraw}{c2606e446f8f203fc7a3a113ea06be8d}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Expert Systems with Applications}
+      \field{number}{11}
+      \field{title}{{PKLot}: A Robust Dataset for Parking Lot Classification}
+      \field{volume}{42}
+      \field{year}{2015}
+      \field{pages}{4937\bibrangedash 4949}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1016/j.eswa.2015.02.009
+      \endverb
+    \endentry
+    \entry{yuldashev2023}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=d5b612997c0599fb95ee68bd98767ef7}{%
+           family={Yuldashev},
+           familyi={Y\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=4f09eb68acaece14f3f27b14d7b724a4}{%
+           family={Mukhiddinov},
+           familyi={M\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fffc3937d54dfa49fe92bacd0d778189}{%
+           family={Abdusalomov},
+           familyi={A\bibinitperiod},
+           given={A.\bibnamedelimi B.},
+           giveni={A\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=5068b3bac67ff6e0544eeb6fd1301872}{%
+           family={Nasimov},
+           familyi={N\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=d2be4a319cfbaebc0c12b68a982755bf}{%
+           family={Cho},
+           familyi={C\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{5637a9e67895bb6d64ad58c1ce9ea832}
+      \strng{fullhash}{8cf237059251208b2fb1d1b3a89db535}
+      \strng{fullhashraw}{8cf237059251208b2fb1d1b3a89db535}
+      \strng{bibnamehash}{5637a9e67895bb6d64ad58c1ce9ea832}
+      \strng{authorbibnamehash}{5637a9e67895bb6d64ad58c1ce9ea832}
+      \strng{authornamehash}{5637a9e67895bb6d64ad58c1ce9ea832}
+      \strng{authorfullhash}{8cf237059251208b2fb1d1b3a89db535}
+      \strng{authorfullhashraw}{8cf237059251208b2fb1d1b3a89db535}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sensors}
+      \field{number}{17}
+      \field{title}{Parking lot occupancy detection based on improved {MobileNetV3} deep learning model}
+      \field{volume}{23}
+      \field{year}{2023}
+      \field{pages}{7642}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/s23177642
+      \endverb
+    \endentry
+    \entry{xu2024}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=342a32403260d64342a93e524a35e306}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Z.},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=f5b6a698669c62232fdf42115d528d64}{%
+           family={Tang},
+           familyi={T\bibinitperiod},
+           given={X.},
+           giveni={X\bibinitperiod}}}%
+        {{hash=59fc68fb715a5e16a8e1c5bfc38e4b9a}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=528b0708ec1bf9b1677b35261fac82bf}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{7c454b720d7841f5b1c7c6293d839294}
+      \strng{fullhash}{d7e61c0490d424e0adaaa415a8638e54}
+      \strng{fullhashraw}{d7e61c0490d424e0adaaa415a8638e54}
+      \strng{bibnamehash}{7c454b720d7841f5b1c7c6293d839294}
+      \strng{authorbibnamehash}{7c454b720d7841f5b1c7c6293d839294}
+      \strng{authornamehash}{7c454b720d7841f5b1c7c6293d839294}
+      \strng{authorfullhash}{d7e61c0490d424e0adaaa415a8638e54}
+      \strng{authorfullhashraw}{d7e61c0490d424e0adaaa415a8638e54}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Access}
+      \field{title}{Research on parking space detection and prediction model based on {CNN-LSTM}}
+      \field{volume}{12}
+      \field{year}{2024}
+      \field{pages}{30085\bibrangedash 30100}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1109/ACCESS.2024.3368521
+      \endverb
+    \endentry
+    \entry{hochreiter1997lstm}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=41b31e29fb2bdbf9f5c9c1b0d5b3e815}{%
+           family={Hochreiter},
+           familyi={H\bibinitperiod},
+           given={Sepp},
+           giveni={S\bibinitperiod}}}%
+        {{hash=c3a004dc2b8b6fb4dd79c5b8c1469da7}{%
+           family={Schmidhuber},
+           familyi={S\bibinitperiod},
+           given={Jurgen},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{ed8d27cce26f5380dbdf235ccef1a4f6}
+      \strng{fullhash}{ed8d27cce26f5380dbdf235ccef1a4f6}
+      \strng{fullhashraw}{ed8d27cce26f5380dbdf235ccef1a4f6}
+      \strng{bibnamehash}{ed8d27cce26f5380dbdf235ccef1a4f6}
+      \strng{authorbibnamehash}{ed8d27cce26f5380dbdf235ccef1a4f6}
+      \strng{authornamehash}{ed8d27cce26f5380dbdf235ccef1a4f6}
+      \strng{authorfullhash}{ed8d27cce26f5380dbdf235ccef1a4f6}
+      \strng{authorfullhashraw}{ed8d27cce26f5380dbdf235ccef1a4f6}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Neural Computation}
+      \field{number}{8}
+      \field{title}{Long Short-Term Memory}
+      \field{volume}{9}
+      \field{year}{1997}
+      \field{pages}{1735\bibrangedash 1780}
+      \range{pages}{46}
+      \verb{doi}
+      \verb 10.1162/neco.1997.9.8.1735
+      \endverb
+    \endentry
+    \entry{canli2021a}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=9f9d0be006b6d454c15ca5ee9c63ee5d}{%
+           family={Canli},
+           familyi={C\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=3613cddde5287f1f22d398fb6243b9f4}{%
+           family={Toklu},
+           familyi={T\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{fullhash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{fullhashraw}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{bibnamehash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{authorbibnamehash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{authornamehash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{authorfullhash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{authorfullhashraw}{d91fad125c86cf093e327c6cc0546b31}
+      \field{extraname}{1}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Access}
+      \field{title}{Deep learning-based mobile application design for smart parking}
+      \field{volume}{9}
+      \field{year}{2021}
+      \field{pages}{61171\bibrangedash 61183}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1109/access.2021.3074887
+      \endverb
+    \endentry
+    \entry{canli2021b}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=9f9d0be006b6d454c15ca5ee9c63ee5d}{%
+           family={Canli},
+           familyi={C\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=3613cddde5287f1f22d398fb6243b9f4}{%
+           family={Toklu},
+           familyi={T\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{fullhash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{fullhashraw}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{bibnamehash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{authorbibnamehash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{authornamehash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{authorfullhash}{d91fad125c86cf093e327c6cc0546b31}
+      \strng{authorfullhashraw}{d91fad125c86cf093e327c6cc0546b31}
+      \field{extraname}{2}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Arabian Journal for Science and Engineering}
+      \field{title}{Design and implementation of a prediction approach using big data and deep learning techniques for parking occupancy}
+      \field{volume}{47}
+      \field{year}{2021}
+      \field{pages}{1955\bibrangedash 1970}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1007/s13369-021-06125-1
+      \endverb
+    \endentry
+    \entry{bahdanau2015attention}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=6d80adec79a13a33e73215c5f46f1605}{%
+           family={Bahdanau},
+           familyi={B\bibinitperiod},
+           given={Dzmitry},
+           giveni={D\bibinitperiod}}}%
+        {{hash=3da7501a79d9346572c7fd6e41b615df}{%
+           family={Cho},
+           familyi={C\bibinitperiod},
+           given={Kyunghyun},
+           giveni={K\bibinitperiod}}}%
+        {{hash=40a8e4774982146adc2688546f54efb2}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={Yoshua},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{ccf5ebef61998aaab5ec6eace8f4564d}
+      \strng{fullhash}{ccf5ebef61998aaab5ec6eace8f4564d}
+      \strng{fullhashraw}{ccf5ebef61998aaab5ec6eace8f4564d}
+      \strng{bibnamehash}{ccf5ebef61998aaab5ec6eace8f4564d}
+      \strng{authorbibnamehash}{ccf5ebef61998aaab5ec6eace8f4564d}
+      \strng{authornamehash}{ccf5ebef61998aaab5ec6eace8f4564d}
+      \strng{authorfullhash}{ccf5ebef61998aaab5ec6eace8f4564d}
+      \strng{authorfullhashraw}{ccf5ebef61998aaab5ec6eace8f4564d}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{International Conference on Learning Representations}
+      \field{eprintclass}{cs.CL}
+      \field{eprinttype}{arXiv}
+      \field{title}{Neural Machine Translation by Jointly Learning to Align and Translate}
+      \field{year}{2015}
+      \verb{eprint}
+      \verb 1409.0473
+      \endverb
+    \endentry
+    \entry{jabbar2021}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=66abb83e6b3dba8bf4fac52759813be8}{%
+           family={Jabbar},
+           familyi={J\bibinitperiod},
+           given={W.\bibnamedelimi A.},
+           giveni={W\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=ab1b7089b46d160714de808253defead}{%
+           family={Wei},
+           familyi={W\bibinitperiod},
+           given={C.\bibnamedelimi W.},
+           giveni={C\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=f1c9e06f511a5534d1772f22de1580bc}{%
+           family={Aziz},
+           familyi={A\bibinitperiod},
+           given={N.\bibnamedelimi A.\bibnamedelimi A.},
+           giveni={N\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=e41ab06578ceba97bb907add1bc4104c}{%
+           family={Haironnazli},
+           familyi={H\bibinitperiod},
+           given={N.\bibnamedelimi A.},
+           giveni={N\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{dd452cc7bbb58c4cc9f231370d71448a}
+      \strng{fullhash}{2f768353b5ee7f53ed36709a59ecfe34}
+      \strng{fullhashraw}{2f768353b5ee7f53ed36709a59ecfe34}
+      \strng{bibnamehash}{dd452cc7bbb58c4cc9f231370d71448a}
+      \strng{authorbibnamehash}{dd452cc7bbb58c4cc9f231370d71448a}
+      \strng{authornamehash}{dd452cc7bbb58c4cc9f231370d71448a}
+      \strng{authorfullhash}{2f768353b5ee7f53ed36709a59ecfe34}
+      \strng{authorfullhashraw}{2f768353b5ee7f53ed36709a59ecfe34}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Internet of Things}
+      \field{title}{An {IoT} approach to smart parking system using {LoRa} technology}
+      \field{volume}{14}
+      \field{year}{2021}
+      \field{pages}{100387}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.iot.2021.100387
+      \endverb
+    \endentry
+    \entry{nurullayev2019dilated}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=e6f5984806576b02efb33f9cf1e42eb0}{%
+           family={Nurullayev},
+           familyi={N\bibinitperiod},
+           given={Sherzod},
+           giveni={S\bibinitperiod}}}%
+        {{hash=f461439937f9986a832f66c5c1190065}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Sang-Woong},
+           giveni={S\bibinithyphendelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{61970d497f1bafa081615acfcfdd6004}
+      \strng{fullhash}{61970d497f1bafa081615acfcfdd6004}
+      \strng{fullhashraw}{61970d497f1bafa081615acfcfdd6004}
+      \strng{bibnamehash}{61970d497f1bafa081615acfcfdd6004}
+      \strng{authorbibnamehash}{61970d497f1bafa081615acfcfdd6004}
+      \strng{authornamehash}{61970d497f1bafa081615acfcfdd6004}
+      \strng{authorfullhash}{61970d497f1bafa081615acfcfdd6004}
+      \strng{authorfullhashraw}{61970d497f1bafa081615acfcfdd6004}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sensors}
+      \field{number}{2}
+      \field{title}{Generalized Parking Occupancy Analysis Based on Dilated Convolutional Neural Network}
+      \field{volume}{19}
+      \field{year}{2019}
+      \field{pages}{277}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/s19020277
+      \endverb
+    \endentry
+    \entry{grbic2023apsdoc}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=0bddd8af5b85ec5843752fdbf2700e0e}{%
+           family={Grbic},
+           familyi={G\bibinitperiod},
+           given={Ratko},
+           giveni={R\bibinitperiod}}}%
+        {{hash=97f7235a51f54a62a82fced4ee805d69}{%
+           family={Koch},
+           familyi={K\bibinitperiod},
+           given={Brando},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{1fa4d1cfa8219b45e45bca1c55713a67}
+      \strng{fullhash}{1fa4d1cfa8219b45e45bca1c55713a67}
+      \strng{fullhashraw}{1fa4d1cfa8219b45e45bca1c55713a67}
+      \strng{bibnamehash}{1fa4d1cfa8219b45e45bca1c55713a67}
+      \strng{authorbibnamehash}{1fa4d1cfa8219b45e45bca1c55713a67}
+      \strng{authornamehash}{1fa4d1cfa8219b45e45bca1c55713a67}
+      \strng{authorfullhash}{1fa4d1cfa8219b45e45bca1c55713a67}
+      \strng{authorfullhashraw}{1fa4d1cfa8219b45e45bca1c55713a67}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Expert Systems with Applications}
+      \field{title}{Automatic Vision-Based Parking Slot Detection and Occupancy Classification}
+      \field{volume}{225}
+      \field{year}{2023}
+      \field{pages}{120147}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.eswa.2023.120147
+      \endverb
+    \endentry
+    \entry{redmon2016yolo}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=99bced2e56a5253f3fe98a5f04e6d9b2}{%
+           family={Redmon},
+           familyi={R\bibinitperiod},
+           given={Joseph},
+           giveni={J\bibinitperiod}}}%
+        {{hash=05ca9f19da9ecbd2def4e5514f8043c8}{%
+           family={Divvala},
+           familyi={D\bibinitperiod},
+           given={Santosh},
+           giveni={S\bibinitperiod}}}%
+        {{hash=bd5dadbe57bedc5957c19a3154c4d424}{%
+           family={Girshick},
+           familyi={G\bibinitperiod},
+           given={Ross},
+           giveni={R\bibinitperiod}}}%
+        {{hash=396c6ddedb6f986906fc3e4994d19974}{%
+           family={Farhadi},
+           familyi={F\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{e1203a0044715040adeb8c5079ee645a}
+      \strng{fullhash}{b5530443e433a4da53dbe3cf155225b4}
+      \strng{fullhashraw}{b5530443e433a4da53dbe3cf155225b4}
+      \strng{bibnamehash}{e1203a0044715040adeb8c5079ee645a}
+      \strng{authorbibnamehash}{e1203a0044715040adeb8c5079ee645a}
+      \strng{authornamehash}{e1203a0044715040adeb8c5079ee645a}
+      \strng{authorfullhash}{b5530443e433a4da53dbe3cf155225b4}
+      \strng{authorfullhashraw}{b5530443e433a4da53dbe3cf155225b4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}
+      \field{title}{You Only Look Once: Unified, Real-Time Object Detection}
+      \field{year}{2016}
+      \field{pages}{779\bibrangedash 788}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/CVPR.2016.91
+      \endverb
+    \endentry
+    \entry{szeliski2022}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=d19846bb0d3c0031f9f746e0a1188ab8}{%
+           family={Szeliski},
+           familyi={S\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{d19846bb0d3c0031f9f746e0a1188ab8}
+      \strng{fullhash}{d19846bb0d3c0031f9f746e0a1188ab8}
+      \strng{fullhashraw}{d19846bb0d3c0031f9f746e0a1188ab8}
+      \strng{bibnamehash}{d19846bb0d3c0031f9f746e0a1188ab8}
+      \strng{authorbibnamehash}{d19846bb0d3c0031f9f746e0a1188ab8}
+      \strng{authornamehash}{d19846bb0d3c0031f9f746e0a1188ab8}
+      \strng{authorfullhash}{d19846bb0d3c0031f9f746e0a1188ab8}
+      \strng{authorfullhashraw}{d19846bb0d3c0031f9f746e0a1188ab8}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{title}{Computer Vision: Algorithms and Applications}
+      \field{year}{2022}
+    \endentry
+    \entry{elomiya2024}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=4e9bb29ca227dacde54fa1b3cada5c2c}{%
+           family={Elomiya},
+           familyi={E\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e26da7f017a2da246c8863db2f81dfb8}{%
+           family={Krupka},
+           familyi={K\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=047da82db52e3ec9884f56fe82a11b7d}{%
+           family={Jovcic},
+           familyi={J\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=db6ce96458f4fde5071230f7584e0199}{%
+           family={Simic},
+           familyi={S\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{7411894eacd0392ed935f253e876d127}
+      \strng{fullhash}{84d2cba55e3017d9ff54a4612a7068f4}
+      \strng{fullhashraw}{84d2cba55e3017d9ff54a4612a7068f4}
+      \strng{bibnamehash}{7411894eacd0392ed935f253e876d127}
+      \strng{authorbibnamehash}{7411894eacd0392ed935f253e876d127}
+      \strng{authornamehash}{7411894eacd0392ed935f253e876d127}
+      \strng{authorfullhash}{84d2cba55e3017d9ff54a4612a7068f4}
+      \strng{authorfullhashraw}{84d2cba55e3017d9ff54a4612a7068f4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Engineering Applications of Artificial Intelligence}
+      \field{title}{Enhanced prediction of parking occupancy through fusion of adaptive neuro-fuzzy inference system and deep learning models}
+      \field{volume}{129}
+      \field{year}{2024}
+      \field{pages}{107670}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.engappai.2023.107670
+      \endverb
+    \endentry
+    \entry{bengio2013}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=419350ebbeb4eba5351469f378dee007}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=0162d284c680646fe3354338106399ce}{%
+           family={Courville},
+           familyi={C\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=95a0bd269d8e105592dd653d1335e97a}{%
+           family={Vincent},
+           familyi={V\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{85fc81c5d4f825bc424011f696c50e91}
+      \strng{fullhash}{85fc81c5d4f825bc424011f696c50e91}
+      \strng{fullhashraw}{85fc81c5d4f825bc424011f696c50e91}
+      \strng{bibnamehash}{85fc81c5d4f825bc424011f696c50e91}
+      \strng{authorbibnamehash}{85fc81c5d4f825bc424011f696c50e91}
+      \strng{authornamehash}{85fc81c5d4f825bc424011f696c50e91}
+      \strng{authorfullhash}{85fc81c5d4f825bc424011f696c50e91}
+      \strng{authorfullhashraw}{85fc81c5d4f825bc424011f696c50e91}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+      \field{number}{8}
+      \field{title}{Representation learning: A review and new perspectives}
+      \field{volume}{35}
+      \field{year}{2013}
+      \field{pages}{1798\bibrangedash 1828}
+      \range{pages}{31}
+      \verb{doi}
+      \verb 10.1109/TPAMI.2013.50
+      \endverb
+    \endentry
+    \entry{perera2014}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=7113becc2beacf782966c2c3d00fc6c1}{%
+           family={Perera},
+           familyi={P\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=b79da4150704afb010284273edd46b92}{%
+           family={Zaslavsky},
+           familyi={Z\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e32b33082cc386b43541e2c3dbb78e5f}{%
+           family={Christen},
+           familyi={C\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=1bc316cb728d3cfa437c345f8594d8b0}{%
+           family={Georgakopoulos},
+           familyi={G\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{abba25e79a5466bdb78902c3095cdb6f}
+      \strng{fullhash}{65bc09b8e354614eca2184fe9db326d2}
+      \strng{fullhashraw}{65bc09b8e354614eca2184fe9db326d2}
+      \strng{bibnamehash}{abba25e79a5466bdb78902c3095cdb6f}
+      \strng{authorbibnamehash}{abba25e79a5466bdb78902c3095cdb6f}
+      \strng{authornamehash}{abba25e79a5466bdb78902c3095cdb6f}
+      \strng{authorfullhash}{65bc09b8e354614eca2184fe9db326d2}
+      \strng{authorfullhashraw}{65bc09b8e354614eca2184fe9db326d2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Communications Surveys \& Tutorials}
+      \field{number}{1}
+      \field{title}{Context-aware computing for the {Internet of Things}: A survey}
+      \field{volume}{16}
+      \field{year}{2014}
+      \field{pages}{414\bibrangedash 454}
+      \range{pages}{41}
+      \verb{doi}
+      \verb 10.1109/SURV.2013.042313.00197
+      \endverb
+    \endentry
+    \entry{janiesch2021}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=ba9ff31d1acc823505a3d46884c8b352}{%
+           family={Janiesch},
+           familyi={J\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=a558d252cadcba526768085521e0a8b2}{%
+           family={Zschech},
+           familyi={Z\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=b4759a5beee9697736ca321b7c845e76}{%
+           family={Heinrich},
+           familyi={H\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{d255ceec25ada447b2cf2eb4b67e3543}
+      \strng{fullhash}{d255ceec25ada447b2cf2eb4b67e3543}
+      \strng{fullhashraw}{d255ceec25ada447b2cf2eb4b67e3543}
+      \strng{bibnamehash}{d255ceec25ada447b2cf2eb4b67e3543}
+      \strng{authorbibnamehash}{d255ceec25ada447b2cf2eb4b67e3543}
+      \strng{authornamehash}{d255ceec25ada447b2cf2eb4b67e3543}
+      \strng{authorfullhash}{d255ceec25ada447b2cf2eb4b67e3543}
+      \strng{authorfullhashraw}{d255ceec25ada447b2cf2eb4b67e3543}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Electronic Markets}
+      \field{title}{Machine learning and deep learning}
+      \field{volume}{31}
+      \field{year}{2021}
+      \field{pages}{685\bibrangedash 695}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1007/s12525-021-00475-2
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

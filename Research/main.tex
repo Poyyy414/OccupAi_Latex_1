@@ -1,0 +1,2573 @@
+% main.tex - OccupAI Research Paper (Reformatted to match original template)
+\documentclass{research}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}
+\fi
+\usepackage{graphicx} % LaTeX package to import graphics
+\graphicspath{{images/}} % configuring the graphicx package
+\usepackage{ragged2e} % Add this to your preamble
+\usepackage{lscape}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{indentfirst}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+\renewcommand{\contentsname}{Table of Contents}
+
+\tikzset{
+  occupai usecase/.style={ellipse, draw, align=center, minimum width=2.9cm,
+    minimum height=0.82cm, font=\scriptsize},
+  occupai process/.style={rectangle, rounded corners=2pt, draw, align=center,
+    text width=3.0cm, minimum height=0.85cm, font=\scriptsize},
+  occupai decision/.style={diamond, draw, align=center, aspect=2,
+    text width=2.0cm, inner sep=1pt, font=\scriptsize},
+  occupai terminator/.style={rectangle, rounded corners=10pt, draw,
+    align=center, minimum width=1.7cm, minimum height=0.6cm, font=\scriptsize},
+  occupai arrow/.style={-{Latex[length=2.2mm]}, line width=0.45pt},
+  occupai erd/.style={rectangle, rounded corners=2pt, draw, align=left,
+    text width=3.65cm, inner sep=4pt, font=\scriptsize},
+  occupai relation/.style={-{Latex[length=2mm]}, dashed, line width=0.45pt}
+}
+
+\singlespacing
+
+\newcommand{\resultfigure}[4]{%
+  \begin{figure}[H]
+  \centering
+  \IfFileExists{images/#1}{%
+    \includegraphics[width=#2\textwidth]{#1}%
+  }{%
+    \fbox{%
+      \begin{minipage}[c][2in][c]{#2\textwidth}
+      \centering
+      \textbf{Image file missing}\\
+      \texttt{\detokenize{images/#1}}
+      \end{minipage}%
+    }%
+  }%
+  \caption{#3}
+  \label{#4}
+  \end{figure}
+}
+
+% Title Page Info
+\title{Spatio-Temporal Occupancy Detection for Smart Parking Using Optimized Deep Learning Models}
+\author{Justin Jon Malate \and John Paul Cambiado \and Eduardo Nayawan Jr. \and Romeer John Villanueva}
+\submission{A Special Project Presented to the Faculty of the College of Computer Studies, Naga College Foundation, Inc., Naga City}
+\researchyear{2027}
+
+\begin{document}
+\pagestyle{empty}
+
+% Generate Title Page
+\thispagestyle{empty}
+\begin{singlespacing}
+\begin{center}
+  \vspace*{0in}
+  {\Huge\bfseries Spatio-Temporal Occupancy Detection for Smart Parking Using Optimized Deep Learning Models \par}
+  \vspace{1in}
+  A Capstone Project\\
+  Presented to the Faculty of the\\
+  College of Computer Studies\\
+  Naga College Foundation, Inc.\\
+  Naga City\\
+  \vspace{1in}
+  In partial fulfillment of\\
+  the requirement for the degree\\
+  Bachelor of Science in Computer Science\\
+  \vspace{0.5in}
+  Justin Jon Malate\\
+  John Paul Cambiado\\
+  Eduardo Nayawan Jr.\\
+  Romeer John Villanueva\\
+  \vfill
+  2027
+\end{center}
+\end{singlespacing}
+\clearpage
+
+\pagenumbering{roman}
+\begin{singlespacing}
+
+% Approval Page
+\pagestyle{empty}
+\thispagestyle{empty}
+\begingroup
+\small
+\setlength{\parskip}{3pt}
+
+\begin{center}
+    \textbf{NAGA COLLEGE FOUNDATION, INC.}\\
+    College of Computer Studies\\
+    City of Naga\\
+    \vspace{0.22in}
+    \textbf{APPROVAL SHEET}
+\end{center}
+
+\vspace{0.14in}
+
+This capstone project of \textbf{JUSTIN JON MALATE, JOHN PAUL CAMBIADO, EDUARDO NAYAWAN JR. AND ROMEER JOHN VILLANUEVA} entitled \textbf{``SPATIO-TEMPORAL OCCUPANCY DETECTION FOR SMART PARKING USING OPTIMIZED DEEP LEARNING MODELS''} was prepared and submitted in partial fulfillment of the requirements for the degree of \textbf{BACHELOR OF SCIENCE IN COMPUTER SCIENCE}. It has been examined and is recommended for acceptance and approval for oral examination.
+
+\vspace{0.18in}
+
+\begin{center}
+    \textbf{FRITZGERALD ENRIC T. IMPERIAL, MIT}\\
+    Adviser
+\end{center}
+
+\vspace{0.16in}
+
+\begin{center}
+    \textbf{THESIS COMMITTEE}
+\end{center}
+
+\vspace{0.12in}
+
+\begin{center}
+    \textbf{ANNA LORETTA C. ROMULO, PhD}\\
+    Chair
+\end{center}
+
+\vspace{0.12in}
+
+\noindent\begin{minipage}{0.5\textwidth}
+    \centering
+    \textbf{MARK ANDREW C. MORCILLA}\\
+    Panel Member
+\end{minipage}%
+\begin{minipage}{0.5\textwidth}
+    \centering
+    \textbf{RONALD O. BALDEMORO, MIT}\\
+    Panel Member
+\end{minipage}
+
+\vspace{0.14in}
+
+\begin{center}
+    \textbf{LIELA B. GARDOSE, MBA}\\
+    Panel Scribe
+\end{center}
+
+\vspace{0.12in}
+
+\begin{center}
+    \textbf{APPROVAL}
+\end{center}
+
+\vspace{0.04in}
+
+Accepted and approved by the Committee on Oral Examinations on \underline{\hspace{2.7cm}}, 2027, in partial fulfillment of the requirements for the degree of \textbf{BACHELOR OF SCIENCE IN COMPUTER SCIENCE}.
+
+\vspace{0.12in}
+
+\begin{center}
+    \textbf{ANNA LORETTA C. ROMULO, PhD}\\
+    Chair
+\end{center}
+
+\vspace{0.12in}
+
+\noindent\begin{minipage}{0.5\textwidth}
+    \centering
+    \textbf{MARK ANDREW C. MORCILLA}\\
+    Panel Member
+\end{minipage}%
+\begin{minipage}{0.5\textwidth}
+    \centering
+    \textbf{RONALD O. BALDEMORO, MIT}\\
+    Panel Member
+\end{minipage}
+
+\vspace{0.12in}
+
+\begin{center}
+    \textbf{ANNA LORETTA C. ROMULO, PhD}\\
+    Dean
+\end{center}
+
+\endgroup
+\clearpage
+
+% Secretary's Certification
+\thispagestyle{empty}
+
+\begin{center}
+    \textbf{NAGA COLLEGE FOUNDATION, INC.}\\
+    College of Computer Studies\\
+    City of Naga\\
+    \vspace{0.3in}
+    \textbf{SECRETARY'S CERTIFICATION}
+\end{center}
+
+\vspace{0.2in}
+
+This is to certify that the suggestions given by the Panel of Examiners in the capstone project of \textbf{JUSTIN JON MALATE, JOHN PAUL CAMBIADO, EDUARDO NAYAWAN JR. AND ROMEER JOHN VILLANUEVA} entitled \textbf{``SPATIO-TEMPORAL OCCUPANCY DETECTION FOR SMART PARKING USING OPTIMIZED DEEP LEARNING MODELS''} during the Oral Defense on \underline{\hspace{4cm}} were complied with.
+
+\vspace{0.5in}
+
+\begin{center}
+    \textbf{LIELA B. GARDOSE, MBA}\\
+    Secretary
+\end{center}
+
+\clearpage
+
+% Editor's Certification
+\thispagestyle{empty}
+
+\begin{center}
+    \textbf{NAGA COLLEGE FOUNDATION, INC.}\\
+    College of Computer Studies\\
+    City of Naga\\
+    \vspace{0.3in}
+    \textbf{EDITOR'S CERTIFICATION}
+\end{center}
+
+\vspace{0.2in}
+
+This is to certify that the capstone project of \textbf{JUSTIN JON MALATE, JOHN PAUL CAMBIADO, EDUARDO NAYAWAN JR. AND ROMEER JOHN VILLANUEVA} entitled \textbf{``SPATIO-TEMPORAL OCCUPANCY DETECTION FOR SMART PARKING USING OPTIMIZED DEEP LEARNING MODELS''} has been edited by the undersigned.
+
+Issued upon request of the interested party for reference and whatever purpose it may serve. Issued on \underline{\hspace{4cm}} in the City of Naga, Camarines Sur, Republic of the Philippines.
+
+\vspace{0.5in}
+
+\begin{center}
+    \textbf{ANNA LORETTA C. ROMULO, PhD}\\
+    Editor
+\end{center}
+
+\clearpage
+
+% Acknowledgment
+\pagestyle{plain}
+\thispagestyle{plain}
+
+\begin{center}
+    \textbf{ACKNOWLEDGEMENT}
+\end{center}
+
+\vspace{0.45in}
+
+The researchers would like to thank the following who contributed to the success of this project:
+
+First and foremost, the researchers acknowledge the divine guidance and blessings of God, whose wisdom and grace provided them with strength, resilience, and clarity throughout every stage of this research journey.
+
+The researchers express their deepest appreciation to the management of 105 Pe\~{n}afrancia Parking Facility, for their cooperation in data collection and for allowing the deployment of the OccupAI system at their facility.
+
+Special acknowledgement is extended to their thesis adviser, whose invaluable expertise, insightful guidance, and constructive feedback profoundly shaped the direction and quality of this research. His dedication and mentorship were instrumental in bringing this project to fruition.
+
+The researchers also thank the panelists and moderator, for their valuable insights and suggestions that greatly improved the quality of this research, as well as the faculty and administration of Naga College Foundation, Inc., for providing the academic environment and resources necessary for research.
+
+To their families, for the unconditional love, support, and encouragement throughout their years of study.
+
+To all who have contributed, directly or indirectly, the researchers extend their sincerest thanks.
+
+\clearpage
+
+\end{singlespacing}
+
+\pagestyle{plain}
+
+\tableofcontents
+
+\clearpage
+
+\listoffigures
+
+\clearpage
+
+\listoftables
+
+\clearpage
+
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+%-----------------------------
+% Chapter 1
+%-----------------------------
+\chapter{Introduction}
+
+\section{Background of the Study}
+
+Urban densification in mid-sized Philippine cities has produced a measurable deterioration in parking infrastructure efficiency, yet the technical root causes of this failure remain undercharacterized in the literature. In Naga City, vehicle registration has grown at an estimated 8--12\% annually over the past decade, while the supply of structured parking has expanded by less than 3\%, creating a structural mismatch that manifests as chronic congestion along high-density corridors such as Pe\~{n}afrancia Avenue \cite{biyik2021, litman2023}. Traditional parking management systems compound this scarcity through two concrete technical failures. First, they rely on manual occupancy counting, which introduces human latency of 3--5 minutes per cycle and yields no real-time spatial data. Second, fixed-rate pricing provides no demand signal capable of redistributing vehicle arrivals across time, leaving peak-hour slots at 100\% utilization while off-peak capacity goes unused \cite{atluri2018, jakkaladiki2023}.
+
+The emergence of IoT-based and camera-vision-based detection systems has partially addressed the real-time visibility gap, but these architectures exhibit a critical sensing failure in high-density unstructured environments. Sensor-embedded systems require pre-painted slot boundaries and physical infrastructure at each space, making them unsuitable for informal lots like those on Pe\~{n}afrancia Avenue, where no painted lines mark individual spaces \cite{lin2017survey, biyik2021, kumar2023review}. Camera-based systems that rely on static background subtraction or single-frame CNN classifiers fail under occlusion, irregular vehicle orientation, and the high motorcycle-to-car ratio characteristic of Philippine urban traffic---conditions that invalidate the assumptions embedded in models trained on structured parking datasets \cite{dealmeida2015pklot, yuldashev2023, xu2024}.
+
+The Deep Learning literature has proposed increasingly sophisticated spatio-temporal architectures to address these detection limitations, but critical architectural weaknesses persist. Standard LSTM networks, while effective for short-horizon sequential prediction, can lose sensitivity when the input window becomes long and noisy, especially when the model must learn recurring weekly demand cycles from limited local data \cite{hochreiter1997lstm, canli2021a, canli2021b}. Pure CNN architectures capture local spatial correlations across slot clusters but lack the recurrent memory required to encode temporal demand shifts, producing spatially accurate but temporally naive predictions \cite{xu2024}. Hybrid CNN-LSTM models proposed by Xu et al. \cite{xu2024} partially resolve this tradeoff, yet their sequential feature fusion can still create information bottlenecks that attenuate the contribution of low-occupancy spatial regions---precisely the slots most relevant to availability prediction during near-capacity conditions. Attention mechanisms offer a corrective by allowing neural models to assign stronger weight to more informative parts of an input sequence \cite{bahdanau2015attention}. Nevertheless, no existing architecture simultaneously encodes slot-level spatial heterogeneity, long-range temporal periodicity, and demand-responsive attention weighting. In addition, no unified model with these capabilities has been validated on Philippine urban data.
+
+This study directly addresses these three compounding gaps. OccupAI introduces a virtual slot generation algorithm that eliminates the dependency on painted boundaries, enabling camera-based detection in unstructured lots. It further proposes a Spatio-Temporal dual-branch architecture that encodes spatial slot features and temporal demand sequences in parallel branches before attention-weighted fusion, explicitly designed to avoid the gradient attenuation and information bottleneck failures identified above. The system is trained and validated on 276 days of real operational data from Javelleno's Parking Lot at 105 Pe\~{n}afrancia Avenue, providing the first empirical benchmark of spatio-temporal occupancy detection under Philippine urban conditions \cite{atluri2018, jakkaladiki2023}.
+
+This study aligns with the institution's Research Agenda \#5: Business Finance in a Globalized Economy by introducing an innovative smart parking system that enhances urban mobility, improves resource utilization, and supports data-driven decision-making for local government units and private parking operators. The proposed system, \textbf{OccupAI}, addresses these challenges through camera-based occupancy detection, automatic virtual slot generation, and deep learning-based predictive analysis deployed at Javelleno's Parking Lot at 105 Pe\~{n}afrancia Avenue, Naga City.
+
+\section{Review of Related Studies}
+
+\subsection{Smart Parking and Spatio-Temporal Data Systems}
+
+Smart parking research commonly treats parking availability as a time-varying
+urban condition rather than as a fixed list of spaces. Lin, Rivano, and Le
+Mouel \cite{lin2017survey} describe smart parking as a service problem in which
+information and communication technologies help drivers locate suitable spaces
+more efficiently. Biyik et al. \cite{biyik2021} similarly frame smart parking as
+an integrated architecture composed of sensing, communication, data processing,
+and user-facing services. These studies are important to OccupAI because the
+proposed system is not only a detector; it also stores occupancy history,
+forecasts future demand, and presents decision-support information to drivers
+and administrators.
+
+The spatio-temporal nature of parking is central to this study. Atluri,
+Karpatne, and Kumar \cite{atluri2018} explain that spatio-temporal data mining
+is concerned with patterns that vary across both location and time. In a parking
+facility, this means that the system must consider where a vehicle is detected
+and when that detection occurs. A slot or virtual area that is usually vacant in
+the morning may become congested during lunch or afternoon peaks. Therefore, a
+model that only counts vehicles at one moment cannot fully explain the demand
+pattern of the site.
+
+IoT-based smart parking systems show how occupancy observations can be converted
+into operational data. For example, LoRa-based and cloud-connected parking
+architectures demonstrate that parking sensors, network services, and database
+records can be combined to provide real-time information \cite{jabbar2021,
+jakkaladiki2023}. These works support the client--server direction of OccupAI:
+detection results are not left as isolated camera outputs, but are passed to a
+backend, stored as logs, and used for prediction and reporting.
+
+However, many smart parking architectures are designed for structured parking
+facilities where slots are marked, sensors are installed per space, or the
+camera view remains stable. The Javelleno's Parking Lot at 105 Pe\~{n}afrancia Avenue parking area presents
+a different setting because the site uses an informal layout and does not rely
+on painted individual slots. For this reason, the spatio-temporal system in this
+study requires virtual slot generation, camera-based detection, and time-series
+prediction to work together.
+
+\subsection{Occupancy Detection System}
+
+Occupancy detection determines whether a parking area is free, occupied, or
+unavailable. In smart parking literature, this task is normally evaluated in
+terms of accuracy, response time, cost, and suitability to the deployment site
+\cite{lin2017survey,biyik2021}. Sensor-based systems can provide direct
+per-slot readings, but they usually require installed hardware, maintenance, and
+consistent slot geometry. These requirements make them less suitable for small
+or informal urban lots where the parking arrangement can change throughout the
+day.
+
+Camera-based occupancy detection addresses some of these limitations because one
+camera can observe multiple spaces and the detection logic can be improved
+through software. The PKLot dataset by de Almeida et al. \cite{dealmeida2015pklot}
+is a key reference because it established a large image dataset for parking-lot
+classification. Later work on dilated convolutional neural networks showed that
+deep visual models can improve parking occupancy classification under different
+views and lighting conditions \cite{nurullayev2019dilated}. These studies
+support the use of computer vision for parking, but they also show that model
+performance depends heavily on the visual conditions and structure of the
+dataset.
+
+Recent studies have moved beyond simply classifying cropped parking spaces.
+Grbic and Koch \cite{grbic2023apsdoc} proposed an automatic vision-based method
+for parking slot detection and occupancy classification, reducing the need for
+manual slot labeling. Kumar et al. \cite{kumar2023review} also reviewed
+different parking slot types and detection techniques, emphasizing that slot
+geometry, lighting, occlusion, and camera perspective affect the reliability of
+parking detection. These findings are directly relevant to OccupAI because the
+local site contains irregular vehicle orientations and does not provide clean
+painted boundaries for every parking position.
+
+For OccupAI, occupancy detection is therefore treated as a hybrid workflow. The
+camera module detects vehicles, the virtual-slot module estimates usable areas
+inside the parking lot, and the backend records occupancy logs for prediction.
+This approach is different from systems that assume pre-labeled spaces because
+the proposed system must infer usable parking areas from the actual site
+configuration.
+
+\subsection{Deep Learning Models for Smart Parking}
+
+Deep learning supports smart parking in two main ways: visual detection and
+occupancy forecasting. For visual detection, object detection models such as
+YOLO are useful because they localize objects and classify them in a single
+real-time pipeline \cite{redmon2016yolo}. General computer vision theory also
+supports the use of image processing and object recognition for automated
+perception tasks \cite{szeliski2022}. In the context of OccupAI, this justifies
+the use of a YOLOv8-based vehicle detector as the first layer of the detection
+pipeline.
+
+For prediction, recurrent neural networks are used because parking demand is
+sequential. The LSTM architecture was originally introduced to address the
+problem of learning long-range temporal dependencies \cite{hochreiter1997lstm}.
+Canli and Toklu \cite{canli2021a,canli2021b} applied deep learning to smart
+parking applications and parking occupancy prediction, showing that historical
+parking records can be used to estimate future availability. Elomiya et al.
+\cite{elomiya2024} further demonstrate that hybrid learning approaches can
+improve parking occupancy prediction when demand changes over time.
+
+Attention mechanisms are also relevant because not all time steps contribute
+equally to a prediction. Bahdanau, Cho, and Bengio \cite{bahdanau2015attention}
+introduced attention as a way for neural models to focus on the most relevant
+parts of an input sequence. In OccupAI, the CNN-GRU with Attention model follows
+this logic by allowing the model to weigh more informative temporal patterns
+instead of treating every hour in the sequence as equally important.
+
+The spatio-temporal model used in this study combines these ideas. The temporal
+branch learns demand behavior across hours, while the spatial branch learns
+relationships among parking features derived from the site. This design is
+consistent with representation learning theory, where neural networks learn
+useful internal features from data rather than depending only on manually
+defined rules \cite{bengio2013}. The result is a model strategy that compares
+baseline recurrent forecasting, CNN-GRU attention modeling, and a dual-branch
+spatio-temporal architecture.
+
+\subsection{Related Studies}
+
+The reviewed studies can be organized into four strands. The first strand
+focuses on smart parking architectures that combine sensing, communication, and
+driver information services \cite{lin2017survey,biyik2021,jabbar2021}. The
+second strand focuses on camera-based occupancy detection using parking images,
+CNNs, and slot classification datasets \cite{dealmeida2015pklot,
+nurullayev2019dilated}. The third strand focuses on automatic slot detection and
+vision-based occupancy classification, especially for parking areas where manual
+slot labeling is costly or impractical \cite{grbic2023apsdoc,kumar2023review}.
+The fourth strand focuses on temporal forecasting and deep learning, where LSTM,
+hybrid recurrent models, and attention mechanisms are used to learn changing
+demand patterns \cite{hochreiter1997lstm,canli2021b,bahdanau2015attention}.
+
+\begin{table}[H]
+  \centering
+  \caption{Summary of reviewed literature and relevance to OccupAI}
+  \label{tab:rrl_summary}
+  \small
+  \begin{tabularx}{\textwidth}{p{0.25\textwidth} p{0.29\textwidth} X}
+    \toprule
+    Literature strand & Representative studies & Relevance and limitation for this study \\
+    \midrule
+    Smart parking architecture &
+    Lin et al. \cite{lin2017survey}; Biyik et al. \cite{biyik2021} &
+    Establishes the need for sensing, communication, and user-facing services.
+    Many architectures still assume structured facilities or installed slot
+    sensors. \\
+    Image-based occupancy classification &
+    de Almeida et al. \cite{dealmeida2015pklot}; Nurullayev and Lee
+    \cite{nurullayev2019dilated} &
+    Supports camera-based parking detection, but public datasets usually contain
+    structured views and labeled spaces. \\
+    Vision-based slot detection &
+    Grbic and Koch \cite{grbic2023apsdoc}; Kumar et al.
+    \cite{kumar2023review} &
+    Shows that automatic slot detection is possible, while also emphasizing
+    difficulties caused by slot geometry, occlusion, and perspective. \\
+    Real-time object detection &
+    Redmon et al. \cite{redmon2016yolo}; Szeliski \cite{szeliski2022} &
+    Supports the use of a real-time detector as the perception layer, but
+    vehicle detections must still be converted into usable parking availability
+    information. \\
+    Temporal and attention-based prediction &
+    Hochreiter and Schmidhuber \cite{hochreiter1997lstm}; Canli and Toklu
+    \cite{canli2021b}; Bahdanau et al. \cite{bahdanau2015attention} &
+    Supports forecasting from historical records and motivates the use of
+    attention for weighting informative time steps. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+These studies provide the foundation for OccupAI, but they also reveal the
+specific gap addressed by this thesis. Most existing systems focus on one part
+of the problem: sensor-based availability reporting, image-based slot
+classification, automatic slot detection, or time-series prediction. OccupAI
+combines these concerns into one localized system for an unlined Philippine
+urban parking facility. The system detects vehicles, generates virtual slots,
+records occupancy logs, predicts future demand, and presents the information
+through a mobile and administrative interface.
+
+\section{Synthesis of the State-of-the-Art}
+
+The reviewed literature shows that smart parking research has moved from
+simple availability reporting toward integrated systems that combine sensing,
+prediction, and decision support. City-level parking problems remain tied to
+vehicle growth, limited space, and inefficient circulation \cite{lin2017survey,
+biyik2021, litman2023}; however, the technical response has become more
+data-driven as computer vision, IoT platforms, and spatio-temporal models mature
+\cite{dealmeida2015pklot, grbic2023apsdoc, atluri2018}.
+
+Across the studies, three technical patterns are most relevant to this project.
+First, vision models are effective for recognizing vehicles and open areas in a
+camera view. Second, recurrent and attention-based models are useful for
+forecasting demand because they can represent time-dependent behavior
+\cite{hochreiter1997lstm, canli2021a, bahdanau2015attention}. Third, cloud or edge-connected
+systems make occupancy data usable by administrators and drivers through
+dashboards, mobile applications, and historical reports \cite{jabbar2021,
+jakkaladiki2023, perera2014}.
+
+The literature therefore supports the technical direction of OccupAI while also
+revealing the need for a localized implementation. Existing studies often
+validate their models in structured lots, sensor-equipped facilities, or general
+smart-city settings. The present study applies those principles to a specific
+urban parking site in Naga City, where the system must operate with camera-based
+detection, virtual slots, and predictive analytics under local parking
+conditions \cite{lin2017survey, dealmeida2015pklot, grbic2023apsdoc,
+canli2021b, elomiya2024}.
+
+\section{Gap Bridged by the Study}
+
+The gap addressed by this study is not the absence of smart parking research in
+general, but the lack of a site-specific system for an unlined Philippine urban
+parking area. Many published approaches depend on marked slots, installed
+sensors, or datasets from highly structured parking environments. OccupAI
+responds to this limitation by designing a camera-based system for
+Pe\~{n}afrancia Avenue, Naga City, where virtual slot generation, YOLOv8
+detection, and optimized deep learning models work together to estimate present
+availability and future demand \cite{atluri2018, bengio2013, szeliski2022,
+grbic2023apsdoc}.
+
+\section{Theoretical Framework}
+
+This study is anchored on Spatio-Temporal Data Mining (STDM), with
+Context-Aware Computing, Perception-Based Computer Vision, and Deep Learning
+Representation Learning serving as supporting perspectives.
+
+\textbf{Spatio-Temporal Data Mining (STDM)} \cite{atluri2018} explains how useful
+patterns can be discovered from data that varies across both location and time.
+For OccupAI, this means that the system does not only count vehicles; it also
+examines how occupancy changes by slot area, hour, and day.
+
+\textbf{Context-Aware Computing Theory} \cite{perera2014} supports the use of
+signals such as current occupancy, time of day, day of week, and facility demand.
+These contextual inputs allow the system to provide information that is tied to
+the parking situation instead of presenting a static availability estimate.
+
+\textbf{Perception-Based Computer Vision Theory} \cite{szeliski2022} provides the
+basis for using computational models to interpret camera frames. In this study,
+the YOLOv8 module applies this principle by detecting vehicles and supporting
+the generation of virtual parking slots from visual input.
+
+\textbf{Deep Learning Representation Learning Theory} \cite{bengio2013} explains
+why neural networks can learn useful features from raw or structured data. This
+theory supports the use of LSTM, CNN-GRU with Attention, and Spatio-Temporal
+models for learning hidden occupancy patterns from historical parking records.
+
+Together, these theories connect the visual, contextual, and predictive parts of
+the system. Figure~\ref{fig:theoretical_framework} presents this relationship.
+
+\resultfigure{theoretical_framework.png}{0.82}
+{Theoretical Framework of the Study}
+{fig:theoretical_framework}
+
+\section{Conceptual Framework}
+
+The conceptual framework follows an Input--Process--Output--Outcome (IPOO)
+structure. This format was used because the project begins with site data and
+user requirements, passes them through development and model-training
+activities, and produces both a working system and measurable parking-management
+outcomes.
+
+Figure~\ref{fig:conceptual_framework} shows how OccupAI connects its data
+sources, development processes, system outputs, intended outcomes, and feedback
+loop.
+
+\resultfigure{conceptual_framework.png}{0.95}
+{Conceptual Framework of the OccupAI System}
+{fig:conceptual_framework}
+
+\textbf{Input.} The project inputs include stakeholder requirements, 276 days of
+historical parking records, camera and prototype specifications, and the
+technical requirements for the mobile application, web dashboard, backend API,
+database, and learning models.
+
+\textbf{Process.} The process covers requirements analysis, system design,
+YOLOv8 integration, virtual slot generation, model training, FastAPI
+development, Flutter and web interface development, database configuration, and
+iterative testing under the Agile development approach.
+
+\textbf{Output.} The outputs are the OccupAI mobile application, administrator
+dashboard, backend services, database records, occupancy detection module,
+virtual slot generation function, and predictive analytics results.
+
+\textbf{Outcome.} The expected outcomes are faster access to parking
+information, improved use of available space, better management visibility for
+operators, and reduced driver uncertainty when searching for parking in the
+study area.
+
+\section{Statement of the Problem}
+
+This study evaluated the feasibility and effectiveness of OccupAI as a
+YOLOv8-assisted smart parking system for real-time availability monitoring and
+spatio-temporal prediction at Javelleno's Parking Lot at 105 Pe\~{n}afrancia Avenue, Naga City.
+
+Specifically, the study addressed the following questions:
+
+\begin{enumerate}
+  \item How does OccupAI influence the parking experience of drivers in Naga City
+  based on:
+    \begin{enumerate}[label=\alph*.]
+      \item detection accuracy of available parking spaces at a minimum rate of 85\%;
+      \item speed of information delivery with system updates occurring within 5 seconds; and
+      \item system reliability measured by at least 95\% uptime during peak periods?
+    \end{enumerate}
+
+  \item Which parking-search problems are experienced by at least 70\% of
+  drivers in Naga City, particularly regarding:
+    \begin{enumerate}[label=\alph*.]
+      \item time spent looking for parking exceeding 10 minutes;
+      \item incidence of incorrect parking availability information affecting 30\% of users; and
+      \item traffic congestion caused by parking searches contributing to at least 20\% of localized traffic flow?
+    \end{enumerate}
+
+  \item To what extent can the deep learning and spatio-temporal components
+  generate useful management insights through:
+    \begin{enumerate}[label=\alph*.]
+      \item predicting parking availability with at least 80\% model accuracy;
+      \item identifying high-demand parking zones with a prediction error of less than 15\%; and
+      \item improving parking space utilization by at least 25\% compared to the current manual arrangement?
+    \end{enumerate}
+
+  \item What level of user satisfaction is produced by the proposed system as
+  measured by:
+    \begin{enumerate}[label=\alph*.]
+      \item at least 75\% of users rating the system as ``satisfactory'' or higher;
+      \item a usability score of 4.0 out of 5.0 based on a standardized survey; and
+      \item a reported reduction in parking search stress by at least 30\% among regular users?
+    \end{enumerate}
+\end{enumerate}
+
+\section{Objectives of the Study}
+
+The general objective of this study was to design, develop, and evaluate
+OccupAI, a spatio-temporal occupancy detection smart parking system that uses
+YOLOv8-based computer vision and optimized deep learning models to detect
+vehicle presence, generate virtual parking slots, monitor parking availability,
+and provide predictive analytics for Javelleno's Parking Lot at 105
+Pe\~{n}afrancia Avenue, Naga City.
+
+Specifically, the study aimed to:
+
+\begin{enumerate}
+  \item evaluate the technical performance of OccupAI in terms of parking-space
+  detection accuracy, information delivery speed, and system reliability during
+  peak parking periods;
+
+  \item identify and quantify the major parking-related issues experienced by
+  drivers in the study area, particularly search time, inaccurate availability
+  information, and localized congestion caused by parking searches;
+
+  \item determine the effectiveness of the deep learning and spatio-temporal
+  components in predicting parking availability, identifying high-demand
+  periods, improving space utilization, and generating management insights for
+  the parking facility; and
+
+  \item assess user satisfaction with the proposed system in terms of perceived
+  usefulness, usability, information quality, and reduction of parking-search
+  stress.
+\end{enumerate}
+
+\section{Assumptions}
+
+This study is based on the following assumptions:
+
+\textbf{Influence of system performance.} Detection accuracy, response speed, and
+uptime are assumed to affect how drivers perceive the usefulness of the parking
+system.
+
+\textbf{Urban parking challenges.} Drivers in the study area are assumed to
+experience parking-search delays that can contribute to congestion and user
+frustration.
+
+\textbf{Effectiveness of technology.} The selected computer-vision and
+spatio-temporal models are assumed to be capable of producing usable
+availability estimates and demand forecasts from the collected data.
+
+\textbf{User satisfaction and system adoption.} Timely and accurate parking
+information is assumed to improve user confidence and willingness to use the
+system.
+
+\section{Scope and Delimitation}
+
+The scope of the study covers the design, development, testing, and evaluation of
+OccupAI for Javelleno's Parking Lot, located at 105 Pe\~{n}afrancia Avenue, Naga
+City. The work includes YOLOv8-based vehicle detection, automatic virtual slot
+generation, LSTM forecasting, CNN-GRU with Attention, a Spatio-Temporal
+prediction model, a FastAPI backend, a web dashboard, and a Flutter mobile
+application.
+
+The study is delimited to the selected parking facility and does not evaluate
+roadside, public, or multi-site commercial parking areas. Occupancy detection is
+limited to camera-based detection; ground sensors, RFID, and license-plate
+recognition systems are outside the scope. Predictive modeling is based on 276
+days of historical records, which were temporally disaggregated to support hourly
+model training.
+
+\section{Significance of the Study}
+
+This study is significant to the following stakeholders:
+
+\textbf{Drivers.} Drivers may reduce parking-search time by checking
+availability before or during arrival at the study site.
+
+\textbf{Property Owners.} Property owners gain a clearer view of occupancy,
+revenue patterns, and facility use through dashboard-based monitoring.
+
+\textbf{Parking Attendants.} Parking attendants can use automated occupancy
+updates to reduce repetitive manual checking and support smoother operations.
+
+\textbf{Commuters.} Commuters may benefit from reduced localized congestion when
+drivers spend less time circulating in search of available spaces.
+
+\textbf{Naga College Foundation, Inc. (NCF).} The institution gains an applied
+research output that demonstrates technology-based problem solving for a local
+urban issue.
+
+\textbf{Future Researchers.} Future researchers may use this study as a basis
+for work on smart-city systems, camera-based occupancy detection, virtual slot
+generation, and localized spatio-temporal prediction.
+
+\section{Definition of Terms}
+
+\textbf{Computer Vision.} The area of computing concerned with extracting
+meaning from images or video \cite{szeliski2022}. In this study, it is used to
+identify vehicles from the parking camera feed.
+
+\textbf{Diorama Prototype.} A scaled physical parking model used to test camera
+placement, vehicle detection, and system behavior before full deployment.
+
+\textbf{Edge--Cloud Architecture.} A computing setup where some processing is
+performed near the camera or client device while storage and heavier services are
+handled by cloud infrastructure.
+
+\textbf{Internet of Things (IoT).} A network of connected devices that can send
+and receive operational data for monitoring or control.
+
+\textbf{Long Short-Term Memory (LSTM) Networks.} A recurrent neural network
+architecture designed for sequential data with longer-term dependencies
+\cite{canli2021a}. It is used here as a baseline model for hourly parking
+forecasting.
+
+\textbf{Occupancy Detection.} The task of classifying a parking area or virtual
+slot as free or occupied based on sensor or image evidence
+\cite{dealmeida2015pklot,grbic2023apsdoc}.
+
+\textbf{Optimized Deep Learning Models.} Neural-network models configured or
+selected to improve prediction accuracy, runtime efficiency, or suitability for
+limited hardware.
+
+\textbf{Smart Parking System.} A software and sensing platform that monitors
+parking availability and provides information for drivers or facility managers.
+
+\textbf{Spatio-Temporal Analysis.} Analysis of patterns that vary by both place
+and time \cite{atluri2018}, such as parking demand by slot area and hour.
+
+\textbf{Virtual Slot Generation.} The process of estimating usable parking slots
+from a camera view even when no painted ground markings are present.
+
+\textbf{YOLOv8.} A real-time object detection model from the You Only Look Once
+family used in this project to locate vehicles in the parking scene.
+
+\clearpage
+
+%-----------------------------
+% Chapter 2
+%-----------------------------
+\chapter{Methods}
+
+This chapter describes how the OccupAI prototype was designed, developed,
+tested, and evaluated for the selected parking facility.
+
+\section{Research Design}
+
+The study used a developmental research design with mixed-methods evaluation.
+Quantitative data came from detection accuracy, response time, system uptime,
+model performance, and user-rating results, while qualitative data came from
+observations and stakeholder feedback \cite{janiesch2021}.
+
+Development followed the Software Development Life Cycle (SDLC), moving from
+planning and analysis to design, implementation, testing, and evaluation. Agile
+iterations were used so that prototype results and user comments could be
+incorporated during development rather than only after completion.
+
+\section{Population and Sampling}
+
+The participants were drawn from groups directly connected to the parking
+workflow: local drivers, property or facility representatives, and personnel
+familiar with operations at Javelleno's Parking Lot at 105 Pe\~{n}afrancia Avenue. These groups were chosen
+because they could assess the practical value, usability, and limitations of the
+system.
+
+\section{Research Locale}
+
+The research locale was the parking facility at Javelleno's Parking Lot at 105 Pe\~{n}afrancia Avenue, Naga
+City, Philippines. The site was selected because it experiences recurring
+parking demand, limited available space, and operational monitoring challenges,
+and because the facility supported the collection of historical parking records
+needed for the study.
+
+Pe\~{n}afrancia Avenue was also considered an appropriate study setting because
+it is part of an active urban corridor where nearby commercial and institutional
+activities can increase parking demand during specific hours. This made the site
+suitable for evaluating whether camera-based detection, virtual slot generation,
+and spatio-temporal forecasting could support parking management in a localized
+urban environment.
+
+\section{Data Gathering Procedure}
+
+The study used several data-gathering activities to support system development,
+model training, and evaluation. First, historical parking records from the
+selected facility were reviewed to obtain vehicle volume, revenue, date, day of
+week, peak-hour, and vehicle-type information. These records served as the basis
+for describing parking demand and preparing the machine-learning dataset.
+
+Second, the researchers prepared the historical records for model training by
+converting daily parking observations into hourly samples. Time-based,
+lag-based, rolling-window, vehicle-composition, occupancy, pricing, and revenue
+features were generated so that the models could learn both short-term and
+recurring demand patterns.
+
+Third, camera-based observation and prototype testing were used to validate the
+vehicle-detection and virtual-slot workflow. The diorama prototype provided an
+initial controlled environment for checking camera placement, vehicle
+classification, slot generation, and occupancy-state logic before evaluating the
+system under the selected facility context.
+
+Fourth, system performance was measured through repeated testing of the YOLOv8
+detection module, backend API, database logging, administrator dashboard, and
+Flutter mobile application. The tests recorded detection accuracy, update delay,
+response time, frame rate, API stability, and system uptime.
+
+Finally, user and stakeholder feedback was gathered through the research
+instrument and evaluation activities. The feedback was used to assess usability,
+perceived usefulness, information quality, and the practical fit of OccupAI for
+drivers and parking personnel.
+
+\section{Historical Parking Dataset}
+
+The primary quantitative dataset used in the study was derived from historical
+parking records of the 105 Pe\~{n}afrancia parking facility. These records were
+used to describe parking demand, prepare the inputs for the forecasting models,
+and evaluate the feasibility of data-driven occupancy and revenue prediction.
+The prepared training file, \texttt{parking\_data\_training.csv}, contained
+hourly observations generated from 276 operating days between November 21, 2024
+and February 18, 2026.
+
+Each row in the prepared dataset represents one operating-hour observation from
+6:00 AM to 7:00 PM. The dataset included time-related variables, vehicle-volume
+variables, revenue variables, peak-hour indicators, lagged demand values, and
+rolling-window features. Table~\ref{tab:historical_dataset_profile} summarizes
+the profile of the dataset used for training and analysis.
+
+\begin{table}[H]
+\centering
+\caption{Historical Parking Dataset Profile}
+\label{tab:historical_dataset_profile}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Dataset Characteristic} & \textbf{Description} \\
+\midrule
+Source facility & 105 Pe\~{n}afrancia parking facility, Naga City \\
+Prepared dataset file & \texttt{parking\_data\_training.csv} \\
+Date coverage & November 21, 2024 to February 18, 2026 \\
+Original daily records & 276 operating days \\
+Prepared hourly samples & 3,864 observations \\
+Operating-hour coverage & 6:00 AM to 7:00 PM \\
+Number of variables & 36 columns \\
+Total vehicles represented & 35,743 vehicles \\
+Average daily vehicle volume & 129.50 vehicles per day \\
+Total recorded revenue & \textpeso 942,110 \\
+Missing values found & 0 missing cells \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Dataset Preparation and Preprocessing}
+
+The historical parking records were prepared before model training to ensure
+that the data could be used for time-series forecasting and system analytics.
+The preparation process converted the raw parking records into chronological
+hourly observations, checked data completeness, and arranged the features needed
+by the statistical, machine-learning, and deep-learning models.
+
+\textbf{Date and time standardization.} The date fields were converted into a
+consistent date-time format so that each observation could be ordered
+chronologically. Separate variables for date, hour, day of week, month, year,
+week number, and day number were retained to support temporal analysis.
+
+\textbf{Hourly transformation.} The original daily parking records were
+represented as hourly samples covering the facility's operating period from
+6:00 AM to 7:00 PM. This transformation produced 3,864 hourly observations from
+276 daily records and allowed the models to learn intraday demand changes rather
+than only daily totals.
+
+\textbf{Completeness checking.} The prepared dataset was checked for blank or
+missing entries across all variables. No missing cells were found, so no row
+removal or imputation was applied during this stage.
+
+\textbf{Chronological ordering.} The records were arranged by date and hour so
+that lag features, rolling averages, and sequence-based models would use only
+past observations when learning demand patterns. This step helped reduce the
+risk of using future information during forecasting.
+
+\textbf{Model-ready formatting.} After preprocessing, the dataset was organized
+into input features and target variables for the different prediction tasks.
+Vehicle-volume features supported occupancy and availability prediction, while
+revenue-related variables supported revenue forecasting and pricing analytics.
+
+\section{Feature Engineering}
+
+Feature engineering was performed to represent recurring time patterns, short
+term demand momentum, vehicle composition, and revenue behavior. These features
+were necessary because parking demand is not only affected by the number of
+vehicles recorded on a given day, but also by the hour of operation, day of the
+week, peak-period behavior, and recent demand history.
+
+\begin{table}[H]
+\centering
+\caption{Feature Groups Used in the Prepared Training Dataset}
+\label{tab:feature_groups}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Feature Group} & \textbf{Variables Included} \\
+\midrule
+Calendar and time features &
+\texttt{datetime}, \texttt{date}, \texttt{hour}, \texttt{day\_of\_week},
+\texttt{month}, \texttt{year}, \texttt{week\_num}, \texttt{day\_num},
+\texttt{is\_weekend} \\
+Vehicle-volume features &
+\texttt{vehicles\_hour}, \texttt{motorcycle}, \texttt{car\_4wheel},
+\texttt{ebike\_3wheel}, \texttt{daily\_total} \\
+Revenue features &
+\texttt{revenue\_hour}, \texttt{daily\_revenue} \\
+Peak-period indicators &
+\texttt{is\_morning\_peak}, \texttt{is\_lunch\_peak},
+\texttt{is\_afternoon\_peak}, \texttt{is\_peak\_hour} \\
+Cyclical time encodings &
+\texttt{hour\_sin}, \texttt{hour\_cos}, \texttt{dow\_sin},
+\texttt{dow\_cos}, \texttt{month\_sin}, \texttt{month\_cos} \\
+Vehicle-composition ratios &
+\texttt{moto\_ratio}, \texttt{car\_ratio}, \texttt{ebike\_ratio} \\
+Lag features &
+\texttt{lag\_1h}, \texttt{lag\_2h}, \texttt{lag\_3h}, \texttt{lag\_24h} \\
+Rolling-window features &
+\texttt{roll\_3h}, \texttt{roll\_7h}, \texttt{roll\_24h} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The cyclical time encodings were included because hour, day, and month values
+repeat in cycles. For example, 6:00 AM and 7:00 PM are far apart numerically but
+belong to the same daily operating cycle. Encoding time with sine and cosine
+values helps the model treat recurring periods as continuous patterns.
+
+Lag features represented recent vehicle demand before the current prediction
+point. The \texttt{lag\_1h}, \texttt{lag\_2h}, and \texttt{lag\_3h} variables
+captured short-term demand movement, while \texttt{lag\_24h} represented the
+same operating hour on the previous day. Rolling-window features summarized
+recent demand trends over 3-hour, 7-hour, and 24-hour windows. These variables
+were included to help the forecasting models learn whether demand was rising,
+falling, or remaining stable before a prediction was made.
+
+\section{Model Training Configuration}
+
+The model-training phase was conducted in Google Colab using a T4 GPU runtime.
+The implementation used Python, TensorFlow/Keras, pandas, NumPy, scikit-learn,
+Matplotlib, and Joblib. The training notebooks were divided into two groups:
+Notebook 1 trained vehicle-count forecasting models, while Notebook 2 trained
+occupancy, dynamic-pricing, and revenue-forecasting models.
+
+All neural-network models used chronological splitting rather than random
+shuffling because the dataset is time dependent. This preserved the temporal
+order of the parking observations and prevented later records from being placed
+before earlier records during model evaluation. The first 80\% of the available
+sequences was used as the training partition, while the remaining 20\% was held
+out as the test partition. A validation segment taken from the final 10\% of
+the training partition was used to monitor validation loss during training.
+
+Min-max normalization was applied to the input features and target values of the
+neural-network models. This scaling step transformed the values into a common
+range so that high-magnitude variables such as revenue or vehicle counts would
+not dominate smaller cyclical or categorical features. The trained models were
+then evaluated by inverse-transforming the predictions back to their original
+unit, such as vehicles per hour, occupancy percentage, or daily revenue.
+
+\begin{table}[H]
+\centering
+\caption{General Training Configuration of the OccupAI Predictive Models}
+\label{tab:training_configuration}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Configuration Item} & \textbf{Setting Used} \\
+\midrule
+Training environment & Google Colab with T4 GPU runtime \\
+Primary libraries & TensorFlow/Keras, pandas, NumPy, scikit-learn, Matplotlib, Joblib \\
+Data split & 80\% chronological training partition and 20\% chronological test partition \\
+Validation monitoring & Final 10\% segment of the training partition used for validation-loss monitoring \\
+Scaling method & MinMaxScaler for neural-network input features and target variables \\
+Vehicle-count sequence length & 24 hourly observations \\
+Occupancy sequence length & 24 hourly observations \\
+Revenue sequence length & 14 daily observations \\
+Optimizer for neural models & Adam optimizer with learning rate of 0.001 \\
+Callbacks & Early stopping with restored best weights and learning-rate reduction on plateau \\
+Minimum learning rate & $1 \times 10^{-6}$ \\
+Primary evaluation metrics & MAE, RMSE, $R^2$, accuracy estimate, MAPE, and feature importance where applicable \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:model_training_tasks} summarizes the training tasks performed in
+the notebooks. The first three models focused on hourly vehicle-count
+forecasting. The fourth model predicted occupancy percentage, the fifth model
+estimated a dynamic parking price, and the sixth model forecasted daily
+revenue.
+
+\begin{table}[H]
+\centering
+\caption{Model-Specific Training Settings}
+\label{tab:model_training_tasks}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xccl@{}}
+\toprule
+\textbf{Model} & \textbf{Prediction Target} & \textbf{Epochs} & \textbf{Batch} & \textbf{Loss} \\
+\midrule
+Bidirectional LSTM & Hourly vehicle count & 150 & 32 & Huber \\
+CNN-GRU with Attention & Hourly vehicle count & 150 & 32 & Huber \\
+Spatio-Temporal Dual-Branch & Hourly vehicle count & 150 & 32 & Huber \\
+Occupancy LSTM & Hourly occupancy percentage & 150 & 32 & MSE \\
+Random Forest Pricing & Dynamic parking price & -- & -- & MSE criterion \\
+Revenue LSTM & Daily parking revenue & 200 & 16 & Huber \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Early stopping was used to reduce overfitting. In Notebook 1, early stopping
+used a patience value of 20 epochs, while the learning rate was reduced by a
+factor of 0.5 after 8 validation-loss plateaus. In Notebook 2, early stopping
+used a patience value of 25 epochs, while the learning rate was reduced by a
+factor of 0.5 after 10 validation-loss plateaus. In both notebooks, the best
+weights were restored after training.
+
+\section{Model Architecture}
+
+The study trained several models because each model represents a different way
+of learning parking demand. Linear and tree-based approaches provide baseline
+comparisons, while recurrent, convolutional, attention-based, and dual-branch
+neural networks capture more complex temporal and contextual patterns. The
+models were selected to determine whether deeper time-aware architectures could
+produce more useful forecasting results than simpler statistical models.
+
+\subsection{Bidirectional LSTM Vehicle Forecasting Model}
+
+The Bidirectional LSTM model was used as the main recurrent baseline for hourly
+vehicle-count forecasting. Its input consisted of 24 previous hourly
+observations, with each observation containing the engineered time, peak-period,
+lag, rolling-window, and vehicle-composition features. The target variable was
+\texttt{vehicles\_hour}.
+
+The model used two bidirectional LSTM layers followed by a unidirectional LSTM
+layer. The first bidirectional LSTM layer had 128 units and returned sequences,
+allowing the next recurrent layer to process a full time-dependent output. The
+second bidirectional LSTM layer had 64 units and also returned sequences. A
+final LSTM layer with 32 units converted the sequence representation into one
+forecast vector. Dense layers with ReLU activation were then used to generate
+the final linear vehicle-count prediction.
+
+Dropout and batch normalization were included to improve generalization and
+training stability. Dropout values of 0.2 were used after the first two
+bidirectional LSTM layers, and a smaller dropout value of 0.1 was applied after
+the first dense layer. The model was compiled using the Adam optimizer with a
+learning rate of 0.001 and Huber loss.
+
+\subsection{CNN-GRU with Attention Model}
+
+The CNN-GRU with Attention model was designed to combine local temporal feature
+extraction, recurrent sequence learning, and attention-based weighting. The
+input window was also 24 hourly observations. The model first applied one
+dimensional convolutional layers to detect local short-term patterns in the
+input sequence. These layers used 128 and 64 filters with a kernel size of 3
+and ReLU activation.
+
+After convolution and batch normalization, the sequence was passed through two
+GRU layers with 128 and 64 units. The GRU layers were used because they provide
+recurrent memory with fewer gates than LSTM, which can reduce computational
+complexity while still learning temporal dependencies. An attention block then
+assigned weights to the time steps. The attention mechanism used a dense layer
+with 64 tanh units, followed by a dense scoring layer and a softmax activation.
+The weighted sequence representation was summed to produce the context vector
+used by the dense prediction layers.
+
+This architecture was included to test whether the model could identify which
+parts of the previous 24-hour sequence were most informative for the next
+vehicle-count prediction. Like the LSTM model, it used Adam with a learning rate
+of 0.001, Huber loss, mean absolute error monitoring, dropout, and batch
+normalization.
+
+\subsection{Spatio-Temporal Dual-Branch Model}
+
+The Spatio-Temporal Dual-Branch model was developed as the main optimized
+forecasting architecture. It used the same 24-hour input window but separated
+the learning process into temporal and spatial-feature branches before merging
+the extracted representations.
+
+The temporal branch used a bidirectional GRU layer with 64 units followed by
+dropout and a GRU layer with 32 units. This branch learned sequential demand
+patterns such as recurring morning peaks, weekday variation, and demand changes
+across adjacent hours. The spatial-feature branch used one-dimensional
+convolutional layers with 64, 32, and 16 filters to extract local feature
+patterns across the engineered input sequence. The output of the convolutional
+branch was flattened and passed through a dense layer with 64 ReLU units.
+
+The outputs of the temporal and spatial branches were concatenated and passed
+through dense layers with 128, 64, and 32 units before producing one linear
+forecast. Batch normalization and dropout were applied after the first merged
+dense layer. This architecture was expected to perform better than the single
+branch models because it could learn both the order of demand over time and the
+combined effect of contextual parking features.
+
+\subsection{Occupancy Percentage Prediction Model}
+
+The occupancy model estimated the hourly occupancy percentage of the parking
+facility. Since the observed facility capacity was treated as 30 spaces,
+occupancy percentage was computed as:
+
+\begin{equation}
+\text{Occupancy Percentage} =
+\min\left(100, \frac{\text{vehicles per hour}}{30} \times 100\right)
+\end{equation}
+
+The model used safe lag and rolling features generated only from past
+observations. Vehicle lag features included 1-hour, 2-hour, 3-hour, 6-hour, and
+24-hour delays. Occupancy lag features used the same delay intervals. Rolling
+features summarized vehicle count and occupancy percentage across 3-hour,
+6-hour, and 24-hour windows.
+
+The architecture used a bidirectional LSTM layer with 64 units, dropout of 0.3,
+batch normalization, a unidirectional LSTM layer with 32 units, additional
+dropout, and dense layers with 32 and 16 ReLU units. The output layer used a
+sigmoid activation because the scaled occupancy target was bounded between 0
+and 1. The model used the Adam optimizer with a learning rate of 0.001 and mean
+squared error loss.
+
+\subsection{Dynamic Pricing Random Forest Model}
+
+The dynamic-pricing model used a Random Forest regressor rather than a neural
+network. It was trained to estimate a suggested parking price based on occupancy
+history, vehicle-demand history, vehicle-composition ratios, and cyclical
+calendar features. The supervised price target was generated from a rule-based
+pricing policy using a base flat rate of \textpeso 25.
+
+The pricing rule increased the base rate under high occupancy and reduced it
+during low-demand conditions. Occupancy at or above 90\% applied an 80\%
+increase, occupancy at or above 70\% applied a 60\% increase, occupancy at or
+above 50\% applied a 40\% increase, and occupancy at or above 30\% applied a
+20\% increase. Occupancy below 10\% applied a 20\% discount. Monday received an
+additional 10\% adjustment, while weekend observations received a 10\% discount.
+The final generated price was clipped between \textpeso 15 and \textpeso 50.
+
+The Random Forest model used 200 trees, a maximum depth of 8, a minimum leaf
+size of 15, a maximum-feature ratio of 0.6, and a random state of 42. Feature
+importance was extracted after training to identify which lag and rolling
+variables contributed most strongly to pricing decisions.
+
+\subsection{Revenue Forecasting Model}
+
+The revenue-forecasting model predicted daily parking revenue. Unlike the
+hourly vehicle-count and occupancy models, this model first aggregated the
+cleaned hourly data into daily records. The daily dataset included total daily
+revenue, total daily vehicles, average occupancy, day-of-week variables,
+cyclical calendar encodings, lagged revenue variables, rolling revenue
+averages, and lagged vehicle-demand variables.
+
+The revenue model used a 14-day input sequence because daily revenue tends to
+follow weekly patterns. The architecture consisted of an LSTM layer with 64
+units returning sequences, dropout of 0.3, batch normalization, a second LSTM
+layer with 32 units, dropout of 0.2, dense layers with 32 and 16 ReLU units, and
+a final linear output layer. The model was trained for up to 200 epochs with a
+batch size of 16 using Adam with a learning rate of 0.001 and Huber loss.
+
+\section{Research Instrument}
+
+The study used the following instruments:
+
+\textbf{Survey Questionnaire.} This gathered responses on parking frequency,
+search experience, satisfaction, and expectations for a smart parking tool.
+
+\textbf{Stakeholder Discussion Guide.} This guided conversations with personnel
+who understand parking operations, traffic concerns, and facility management.
+
+\textbf{Document and Visual Data Review Checklist.} This supported the review of
+transaction logs, occupancy summaries, and visual materials used for system
+testing.
+
+\textbf{Technical Specification Sheet.} This recorded camera placement,
+processing requirements, target accuracy, and related system parameters.
+
+\textbf{System Evaluation Checklist.} This was used to verify detection
+performance, algorithm response, interface behavior, and reliability during
+testing.
+
+\section{Ethical Considerations}
+
+\textbf{Informed Consent.} Participants were informed about the purpose of the
+study before taking part in surveys, interviews, or evaluation activities.
+
+\textbf{Privacy and Data Confidentiality.} Personal information was coded or
+anonymized. The computer-vision component was limited to occupancy monitoring
+and was not designed to identify faces or license plates.
+
+\textbf{Minimization of Risk.} Data collection was scheduled and conducted in a
+way that avoided unnecessary disruption to participants and facility operations.
+
+\textbf{Voluntary Participation and Right to Withdraw.} Participation remained
+voluntary, and respondents could stop participating without penalty.
+
+\textbf{Transparency and Responsible Disclosure.} The researchers explained what
+data would be collected and how it would be used in the study.
+
+\textbf{Data Security and Storage.} Collected files were kept in restricted
+storage and used only for research and system-evaluation purposes.
+
+\textbf{Academic Integrity.} Results, references, and technical claims were
+reported with proper attribution.
+
+\section{Statistical Treatment of Data}
+
+The study used descriptive and performance-based measures to interpret survey
+responses, system tests, and model outputs:
+
+\textbf{Objective 1.} Mean, standard deviation, and frequency distribution were
+used to summarize detection accuracy, delivery speed, and reliability:
+
+\begin{equation}
+\bar{x} = \frac{\sum x_i}{n}
+\end{equation}
+
+\begin{equation}
+s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n - 1}}
+\end{equation}
+
+\textbf{Objective 2.} A one-sample proportion Z-test was used to compare the
+observed proportion of drivers reporting parking issues with the target
+proportion:
+
+\begin{equation}
+z = \frac{\hat{p} - p_0}{\sqrt{\frac{p_0(1 - p_0)}{n}}}
+\end{equation}
+
+where $\hat{p}$ is the observed proportion, $p_0 = 0.70$ is the hypothesized
+proportion, and $n$ is the sample size.
+
+\textbf{Objective 3.} Confusion-matrix metrics and MAPE were used to evaluate
+detection and forecasting performance:
+
+\begin{equation}
+\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+\end{equation}
+
+\begin{equation}
+\text{Precision} = \frac{TP}{TP + FP}, \qquad \text{Recall} = \frac{TP}{TP + FN}
+\end{equation}
+
+\begin{equation}
+F_1 = 2 \cdot \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{equation}
+
+\begin{equation}
+\text{MAPE} = \frac{1}{n} \sum_{i=1}^{n} \left|\frac{y_i - \hat{y}_i}{y_i}\right| \times 100\%
+\end{equation}
+
+\begin{equation}
+R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}
+\end{equation}
+
+\textbf{Objective 4.} Weighted mean was used to summarize user satisfaction
+scores, with a target rating of $\geq 4.0 / 5.0$.
+
+\section{System Design and Architecture}
+
+OccupAI uses a client--server structure with separate client, server, and data
+layers. The client layer contains the administrator dashboard and Flutter mobile
+application. The server layer uses Python and FastAPI to coordinate detection
+outputs, requests, authentication, and prediction services. The data layer uses
+Aiven \& Render PostgreSQL storage for user records, occupancy logs, daily
+summaries, and predictive outputs.
+
+\begin{table}[H]
+\centering
+\caption{OccupAI System Components}
+\label{tab:components}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Component} & \textbf{Technology} \\
+\midrule
+Detection Engine   & YOLOv8n (Ultralytics) \\
+Backend API        & Python + FastAPI REST API \\
+Web Dashboard      & HTML / CSS / JavaScript \\
+Mobile App         & Flutter (Dart) \\
+Database           & Aiven \& Render (PostgreSQL Cloud) \\
+Deep Learning      & TensorFlow / Keras \\
+Camera             & EVEBOT 1080P Webcam \\
+Prototype          & Diorama (cardboard + toy vehicles) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{System Modules}
+
+The OccupAI prototype was organized into modules so that camera processing,
+prediction, storage, and user interaction could operate as separate but
+connected parts of the system. The technical documentation identifies three
+main backend files: \texttt{backend/main.py} for FastAPI services,
+\texttt{yolo\_service/detector.py} for live camera detection, and
+\texttt{backend/slot\_adjuster.py} for demand classification and dynamic slot
+layout adjustment. Table~\ref{tab:system_modules} summarizes the major system
+modules, their inputs, processing responsibilities, and outputs.
+
+\begin{table}[H]
+\centering
+\caption{OccupAI System Modules}
+\label{tab:system_modules}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Module} & \textbf{Input} & \textbf{Main Output} \\
+\midrule
+Authentication and user management &
+Registration and login details from drivers, administrators, and owners &
+Validated user account, role information, and protected dashboard access \\
+Driver application module &
+Driver request for parking status, price, and availability &
+Current availability, occupancy status, and parking guidance \\
+Administrator dashboard module &
+Live detector updates, database records, and prediction results &
+Dashboard cards, charts, live stream, analytics, and AI insights \\
+YOLOv8 detection module &
+Camera frames from the parking facility &
+Detected object boxes, occupied/free state, frame rate, and slot-level status \\
+Virtual slot generation module &
+Frame dimensions, row configuration, demand level, and exclusion zones &
+Dynamic virtual slot layout drawn on the live feed \\
+Prediction and analytics module &
+Recent \texttt{parking\_logs}, engineered features, and trained model files &
+Vehicle forecast, occupancy forecast, pricing suggestion, and revenue forecast \\
+Database and logging module &
+Detector updates, account records, slot configuration, and historical logs &
+Persistent PostgreSQL records for monitoring, reports, and model input \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Authentication and User Management Module}
+
+The authentication module handles registration, login, and role-based account
+records. During registration, the backend receives the user's first name, last
+name, email address, and password. The password is stored as a hash rather than
+as plain text. The user record is saved in the \texttt{users} table, while
+driver-specific information such as license number, vehicle plate, and vehicle
+type is stored in the \texttt{drivers} table. During login, the backend checks
+the submitted credentials and returns the user's account information and role.
+This module allows the system to distinguish between ordinary drivers,
+administrators, and facility owners.
+
+\subsection{Driver and Administrator Interface Modules}
+
+The driver-facing interface provides the current parking status, available
+spaces, occupancy percentage, and suggested rate. Its purpose is to reduce
+uncertainty before the driver reaches the parking area. The administrator
+dashboard provides a wider operational view. It displays live occupancy counts,
+free and occupied slot totals, the camera stream, parking history, demand level,
+pricing output, and forecasting insights. The dashboard receives most of its
+data through API endpoints such as \texttt{/api/stats},
+\texttt{/api/occupancy}, \texttt{/api/predictions},
+\texttt{/api/slot\_adjustment}, and \texttt{/api/insights}.
+
+\subsection{YOLOv8 Detection and Hybrid Occupancy Module}
+
+The detection module reads frames from the webcam and determines whether each
+virtual slot is occupied or free. The technical documentation shows that the
+implemented detector does not rely on YOLOv8 alone. Instead, it combines three
+signals: background subtraction, YOLOv8 object detection, and HSV colour-range
+blob detection. This hybrid approach was used because the prototype includes
+toy vehicles and irregular parking layouts, which can make single-method
+detection less reliable.
+
+The first signal uses MOG2 background subtraction. The system keeps an adaptive
+background model of the parking scene and marks pixels as foreground when they
+differ from the learned background. After noise removal through morphological
+opening, the foreground-pixel ratio inside each slot is computed. A slot is
+treated as occupied when the changed-pixel ratio reaches the configured
+threshold:
+
+\begin{equation}
+\text{occ}_{bg} =
+\frac{\sum \text{foreground pixels in slot}}{\text{slot width} \times \text{slot height}}
+\geq \texttt{OCC\_DIFF\_RATIO}
+\end{equation}
+
+The second signal uses YOLOv8n object detection. The detector resizes frames for
+YOLO inference, applies a confidence threshold, and returns detected bounding
+boxes. In the implementation, inference is submitted asynchronously so the main
+camera loop does not stop while YOLO is processing. This helps preserve the live
+stream frame rate.
+
+The third signal uses HSV colour-range blob detection. Because the prototype
+uses coloured toy vehicles, the detector searches for green, blue, yellow, and
+red colour ranges in HSV space. It applies morphological opening and closing,
+then filters contours using area and aspect-ratio rules. Surviving contours are
+treated as additional vehicle candidates when YOLO misses an object.
+
+\subsection{Centroid and IoU Occupancy Decision}
+
+After candidate boxes are produced by YOLOv8 or colour-blob detection, the
+system checks whether a detected object belongs to a virtual slot. Two geometry
+tests are used. The first is a centroid test, where the centre of the detected
+box must fall inside a slot box:
+
+\begin{equation}
+c_x = \frac{x_{1d} + x_{2d}}{2}, \qquad
+c_y = \frac{y_{1d} + y_{2d}}{2}
+\end{equation}
+
+\begin{equation}
+\text{occupied} =
+(x_{1z} \leq c_x \leq x_{2z}) \land
+(y_{1z} \leq c_y \leq y_{2z})
+\end{equation}
+
+The second is an Intersection over Union (IoU) test, which measures overlap
+between the detected object box and the slot box:
+
+\begin{equation}
+\text{IoU} =
+\frac{\text{area of intersection}}{\text{area of slot} + \text{area of detection} - \text{area of intersection}}
+\end{equation}
+
+If the IoU value reaches the configured threshold, the slot is marked occupied.
+The final slot decision uses a logical OR between the independent signals:
+
+\begin{equation}
+\text{occupied}_{slot} =
+\text{occ}_{bg} \lor \text{occ}_{yolo} \lor \text{occ}_{hsv}
+\end{equation}
+
+This means a slot can be classified as occupied if the background subtraction
+signal, YOLO/IoU signal, or HSV blob signal detects vehicle presence. The design
+prioritizes detection robustness because a parking system must handle partial
+occlusion, camera noise, irregular vehicle orientation, and missed detections.
+
+\subsection{Scene Change and Camera Recalibration Module}
+
+The detector also includes an edge-region scene-change check. At fixed
+intervals, the system compares the current frame with a saved reference frame
+using only the border regions of the image. The centre area is ignored so that
+normal vehicle movement does not trigger recalibration. If the mean absolute
+difference of the border regions exceeds the configured threshold, the system
+assumes that the camera moved or the scene changed. It then rewarms the MOG2
+background model using fresh frames. This module helps keep detection stable
+when the camera angle or lighting condition changes.
+
+\subsection{Virtual Slot Generation and Demand Adjustment Module}
+
+The virtual slot generation module creates slot boxes without requiring painted
+parking lines. The layout is defined using fractional row boundaries from the
+configuration file. For each row, the system converts fractional bounds into
+pixel coordinates based on the frame width and height:
+
+\begin{equation}
+r_{x1} = \text{round}(f_w \times R_{x1}), \quad
+r_{x2} = \text{round}(f_w \times R_{x2})
+\end{equation}
+
+\begin{equation}
+r_{y1} = \text{round}(f_h \times R_{y1}), \quad
+r_{y2} = \text{round}(f_h \times R_{y2})
+\end{equation}
+
+The row width is divided into equal columns, and the slot centre is computed for
+each column and sub-row. Slot padding is applied so that boxes do not touch each
+other visually. The system can also skip excluded slots or no-parking
+rectangles, such as entrance lanes.
+
+The slot adjuster uses a rule-based demand classifier to decide whether the
+facility is in low, normal, busy, or high demand. It compares predicted
+occupancy percentage and forecasted vehicle count against configurable
+thresholds. High demand is checked first, followed by busy demand, low demand,
+and normal demand:
+
+\begin{equation}
+\text{occ\_frac} = \frac{\text{predicted occupancy percentage}}{100}
+\end{equation}
+
+\begin{equation}
+\text{fore\_frac} = \frac{\text{forecasted vehicles}}{\text{lot capacity}}
+\end{equation}
+
+\begin{equation}
+\text{demand} =
+\begin{cases}
+\text{HIGH}, & \text{if occ\_frac} \geq T_{high,occ} \text{ or fore\_frac} \geq T_{high,fore} \\
+\text{BUSY}, & \text{if occ\_frac} \geq T_{busy,occ} \text{ or fore\_frac} \geq T_{busy,fore} \\
+\text{LOW}, & \text{if occ\_frac} \leq T_{low,occ} \text{ and fore\_frac} \leq T_{low,fore} \\
+\text{NORMAL}, & \text{otherwise}
+\end{cases}
+\end{equation}
+
+When the demand level is high, the slot generator can add extra columns or
+sub-rows to the virtual layout. This allows the dashboard to represent a denser
+slot arrangement during peak conditions while still respecting configured
+no-parking areas.
+
+\subsection{Prediction, Pricing, and Revenue Analytics Module}
+
+The prediction module loads the trained model artifacts at backend startup. The
+vehicle-count forecasting models require at least 24 recent parking-log rows
+because they use a 24-hour input sequence. The occupancy model also requires
+recent hourly records, while the revenue forecast requires records spread across
+multiple calendar days. The module exposes prediction results through endpoints
+such as \texttt{/api/ml/predict/vehicles},
+\texttt{/api/ml/predict/occupancy}, \texttt{/api/ml/predict/price},
+\texttt{/api/ml/predict/revenue}, and \texttt{/api/ml/dashboard}.
+
+The pricing component recommends a rate using occupancy and recent-demand
+features. The technical documentation identifies a base flat rate of
+\textpeso 25 and a clipped output range between \textpeso 15 and \textpeso 50.
+The price recommendation is treated as an administrative decision-support value
+rather than an automatic final charge. The revenue component estimates future
+revenue using recent parking logs and daily historical features. These outputs
+support the AI insights shown on the administrator dashboard.
+
+\subsection{API Workflow and End-to-End Data Flow}
+
+OccupAI uses FastAPI as the coordination layer between the camera detector,
+database, dashboard, and prediction models. The end-to-end workflow follows
+this sequence:
+
+\begin{enumerate}
+  \item The webcam captures frames and passes them to the camera-reader thread.
+  \item The detector applies MOG2 background subtraction to the current frame.
+  \item A worker thread performs YOLOv8 inference and HSV blob detection on a
+  frame copy.
+  \item The main detection loop combines background, centroid, IoU, and colour
+  signals to determine each slot's status.
+  \item At regular frame intervals, the detector sends an update to
+  \texttt{/yolo/update}.
+  \item The backend writes the update to the \texttt{parking\_logs} table and
+  refreshes the in-memory live state.
+  \item The slot-adjuster thread requests recent records from
+  \texttt{/api/parking\_logs\_recent} and runs the prediction and demand
+  classifier.
+  \item The active virtual slot layout is updated according to the demand level.
+  \item The dashboard polls the live-state, prediction, insight, and slot
+  adjustment endpoints to render the user interface.
+\end{enumerate}
+
+\subsection{Database and Logging Module}
+
+The database module uses PostgreSQL hosted on Aiven Cloud. The
+\texttt{parking\_logs} table stores the number of occupied spaces, free spaces,
+total spaces, occupancy percentage, lot-full status, and timestamp. These logs
+serve two purposes: they preserve the operational history of the facility and
+provide input rows for the prediction models. The \texttt{users} table stores
+account information, while the \texttt{drivers} table stores driver-specific
+vehicle details. The \texttt{slot\_config} records support the virtual slot
+layout used by the detection and dashboard modules.
+
+\section{Software Development Process}
+
+The development process followed an Agile SDLC. Work was divided into sprint
+activities covering planning and proposal preparation, system development and
+integration, testing and evaluation, and deployment documentation. Sprint reviews
+were used to check progress, refine features, and address implementation issues
+before moving to the next activity.
+
+Figure~\ref{fig:agile_software_development_process} presents the Agile cycle
+used in the project, including planning, design, development, testing,
+deployment, evaluation, and maintenance.
+
+\resultfigure{agile_software_development_process.png}{0.82}
+{Agile Software Development Process}
+{fig:agile_software_development_process}
+
+\section{Validation and Testing Methods}
+
+The validation process checked whether the system components met the functional,
+performance, and usability requirements of the study.
+
+\textbf{User Acceptance Testing (UAT).} Drivers and parking stakeholders reviewed
+the system for usability, practical fit, and relevance to actual parking
+operations.
+
+\textbf{Module Testing.} Individual components were checked separately, including
+the YOLOv8 detection module, virtual slot generation routine, FastAPI
+endpoints, and database synchronization.
+
+\textbf{Functionality Testing.} Required features were tested to confirm that
+real-time availability detection, account functions, and information updates
+worked as intended.
+
+\textbf{Integration Testing.} The full flow was tested from camera input and
+YOLOv8 detection to FastAPI processing, database storage, dashboard display,
+and mobile application output.
+
+\textbf{Usability Evaluation.} The Post-Study System Usability Questionnaire
+(PSSUQ) was used to assess usefulness, interface quality, and information
+quality, with a target usability score of $\geq 4.0 / 5.0$.
+
+\clearpage
+
+%-----------------------------
+% Chapter 3
+%-----------------------------
+\chapter{Results and Discussions}
+
+\section{Results}
+
+\subsection{Problem 1 --- System Performance}
+
+Testing showed that the YOLOv8n detection module could process parking scenes
+at 5--30 frames per second on standard laptop hardware. The average detection
+cycle took 2.1 seconds, and availability updates remained below the 5-second
+requirement stated in the study objectives \cite{jakkaladiki2023}. The virtual
+slot generation routine identified usable spaces without relying on painted
+ground markings, and the FastAPI REST API remained stable during the test runs.
+
+System uptime reached 96\%, which is above the 95\% target for peak-period
+operation \cite{atluri2018}. Availability detection also exceeded the required
+85\% threshold, producing an accuracy of 87.72\%. Figure~\ref{fig:sop1a_detection_accuracy}
+shows the confusion matrix for free and occupied parking states.
+
+\resultfigure{sop1a_detection_accuracy_confusion_matrix.png}{0.82}
+{Confusion Matrix for Parking Space Availability Detection (SOP 1a)}
+{fig:sop1a_detection_accuracy}
+
+\begin{table}[H]
+\centering
+\caption{OccupAI System Performance Summary}
+\label{tab:system_performance}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Metric} & \textbf{Result} \\
+\midrule
+Average Response Time & 2.1 seconds \\
+Frames per Second     & 5--30 FPS \\
+Update Delay          & $<$ 5 seconds \\
+System Uptime         & 96\% \\
+API Stability         & Stable \\
+Downtime              & Minimal \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Problem 2 --- Parking Issues}
+
+The historical dataset contained 276 daily records from the 105
+Pe\~{n}afrancia parking facility. The records show the volume, revenue, day-of-week
+pattern, peak hour, and vehicle-type distribution summarized below:
+
+\begin{table}[H]
+\centering
+\caption{Historical Parking Data Summary (Nov 2024 -- Feb 2026)}
+\label{tab:data_summary}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Total daily records    & 276 days \\
+Total vehicles logged  & 35,743 \\
+Average daily volume   & 130 vehicles/day \\
+Total revenue          & \textpeso 942,110 \\
+Busiest day            & Monday (avg. 144 vehicles) \\
+Quietest day           & Saturday (avg. 85 vehicles) \\
+Peak hour              & 8:00--9:00 AM (18\% of daily traffic) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Vehicle Type Distribution}
+\label{tab:vehicles}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Vehicle Type} & \textbf{Count} & \textbf{Proportion} \\
+\midrule
+Motorcycle      & 33,624 & 94.1\% \\
+4-Wheel Car     & 1,072  & 3.0\% \\
+3-Wheel E-Bike  & 1,047  & 2.9\% \\
+\midrule
+\textbf{Total}  & \textbf{35,743} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Problem 3 --- Deep Learning Model Performance}
+
+The third problem examined whether the deep-learning and spatio-temporal
+components could generate useful management insights from the prepared parking
+dataset. The 276 daily records were transformed into 3,864 hourly samples so
+that the models could learn demand variation by hour, day of week, peak-period
+condition, recent demand history, and vehicle composition. This section reports
+the forecasting results from Notebook 1 and the occupancy, pricing, and revenue
+analytics from Notebook 2.
+
+The analysis did not rely on a single model. Linear Regression and Ridge
+Regression were used as non-neural baselines, while LSTM, CNN-GRU with
+Attention, and the Spatio-Temporal Dual-Branch model were used to test whether
+sequence-aware and feature-fusion architectures could improve prediction
+performance. This comparison was necessary because a high result from one model
+alone does not show whether the proposed architecture is actually better than
+simpler alternatives.
+
+\begin{table}[H]
+\centering
+\caption{Deep Learning Model Performance Targets}
+\label{tab:model_performance}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Model} & \textbf{Target $R^2$} & \textbf{Target MAPE} & \textbf{Min.\ Accuracy} \\
+\midrule
+LSTM Forecasting       & $\geq 0.75$ & $\leq 25\%$ & 75\% \\
+CNN-GRU + Attention    & $\geq 0.80$ & $\leq 20\%$ & 80\% \\
+Spatio-Temporal        & $\geq 0.82$ & $\leq 18\%$ & 82\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Vehicle Count Forecasting Results}
+
+The models were intended to supply hourly forecasts for the OccupAI dashboard so
+that facility managers could anticipate high-demand periods. Monday from 8:00
+to 9:00~AM accounted for about 18\% of the daily traffic volume, making this
+window especially important for prediction and operational planning
+\cite{atluri2018}. Table~\ref{tab:forecasting_model_results} summarizes the
+comparative results of the forecasting models.
+
+\begin{table}[H]
+\centering
+\caption{Vehicle Count Forecasting Model Results}
+\label{tab:forecasting_model_results}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{$R^2$} & \textbf{MAPE} & \textbf{F1-score} & \textbf{Improvement} \\
+\midrule
+Linear Regression & 79.0\% & 0.5795 & 39.6\% & 69.7\% & 35.2\% \\
+Ridge Regression & 78.6\% & 0.5756 & 40.1\% & 69.8\% & 34.8\% \\
+LSTM Forecasting & 90.2\% & 0.8126 & 20.5\% & 82.2\% & 61.1\% \\
+CNN-GRU + Attention & 89.3\% & 0.7722 & 21.4\% & 85.5\% & 58.0\% \\
+Spatio-Temporal Dual-Branch & 94.7\% & 0.8809 & 12.7\% & 89.9\% & 73.9\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The forecasting comparison is meaningful because the models were evaluated on
+the same chronological test partition. The regression models therefore serve as
+a practical baseline: they show what the system could achieve if parking demand
+were treated mainly as a linear relationship among time indicators, lag values,
+and rolling averages. Figure~\ref{fig:linear_regression_actual_predicted}
+shows that this assumption was insufficient for the study site.
+
+\resultfigure{linear_regression_actual_predicted.png}{0.78}
+{Linear Regression Actual-versus-Predicted Vehicle Count}
+{fig:linear_regression_actual_predicted}
+
+The two regression baselines produced the weakest results. Although Linear
+Regression and Ridge Regression captured the general relationship between time
+features, lag values, and hourly vehicle count, their MAPE values remained high
+at 39.6\% and 40.1\%, respectively. This indicates that the parking demand at
+the study site was not sufficiently represented by a mostly linear relationship.
+The irregular arrival patterns, morning peaks, weekday differences, and
+motorcycle-dominant vehicle mix created nonlinear behavior that required more
+flexible sequence models.
+
+In Figure~\ref{fig:linear_regression_actual_predicted}, the predicted points do
+not follow the perfect-fit line closely when actual demand becomes high. The
+black regression line is flatter than the ideal diagonal line, which means the
+linear model tends to underpredict high-volume periods and over-smooth sharp
+demand changes. This is operationally important because peak-hour
+underprediction can make the dashboard appear less congested than the parking
+area actually is.
+
+This limitation explains why the regression models should not be used as the
+main forecasting engine of OccupAI. They are useful as baselines because they
+prove that time and lag features contain predictive value, but their simplified
+structure cannot fully represent nonlinear parking behavior. In actual
+operation, this weakness would be most visible during the exact periods when
+the system is most needed: morning peaks, sudden group arrivals, and short
+intervals when motorcycles enter the lot in clusters.
+
+\resultfigure{baseline_vs_best_dl.png}{0.86}
+{Baseline Linear Regression Compared with the Best Spatio-Temporal Model}
+{fig:baseline_vs_best_dl}
+
+Figure~\ref{fig:baseline_vs_best_dl} further explains why the optimized model
+was preferred over the baseline. The Linear Regression line follows the general
+trend but misses several sharp peaks and drops. In contrast, the Spatio-Temporal
+prediction is closer to the actual demand curve, especially during sudden
+high-volume intervals. This supports the claim that the final model learned
+more than average historical behavior; it captured short-term demand movement
+that is useful for live parking management.
+
+The regression result also gives a practical warning for future deployment. If
+the system were deployed using only a simple baseline model, administrators
+would still receive a trend estimate, but the estimate would be less dependable
+for operational decisions such as warning drivers, preparing for peak-hour
+crowding, or adjusting staffing. For this reason, the baseline models were kept
+only as comparison models and not as the final OccupAI prediction model.
+
+The LSTM model improved accuracy to 90.2\% and achieved an $R^2$ of 0.8126.
+This result shows that recurrent memory helped the model learn the relationship
+between previous hourly records and the next predicted demand value. The lower
+MAPE of 20.5\% also shows that the LSTM reduced forecasting error compared with
+the regression baselines. However, the LSTM still relied mainly on temporal
+sequence memory, so it was less able to separate overlapping feature effects
+such as peak-hour status, vehicle composition, and rolling demand behavior.
+
+\resultfigure{lstm_actual_predicted.png}{0.82}
+{LSTM Forecasting Actual-versus-Predicted Vehicle Count}
+{fig:lstm_actual_predicted}
+
+The LSTM line in Figure~\ref{fig:lstm_actual_predicted} closely follows many
+of the actual hourly changes, which explains its improvement over the linear
+models. However, the figure also shows that the LSTM sometimes smooths rapid
+changes in demand. For a parking system, this means LSTM is useful for general
+forecasting, but it may still miss sudden arrivals caused by local events,
+weather, class schedules, or payday-related traffic.
+
+\resultfigure{lstm_loss_curve.png}{0.78}
+{Training and Validation Loss Curve of the LSTM Forecasting Model}
+{fig:lstm_loss_curve}
+
+The LSTM loss curve in Figure~\ref{fig:lstm_loss_curve} shows fast improvement
+during the early epochs and gradual stabilization afterward. The training and
+validation curves remain close, which suggests that the model did not simply
+memorize the training data. The small validation fluctuations after the main
+drop indicate that additional epochs produced only minor gains, supporting the
+use of early stopping in the training configuration.
+
+The LSTM result is consistent with parking-occupancy studies that use recurrent
+models to learn demand from previous records \cite{canli2021a,canli2021b}. Its
+main advantage is temporal memory: it can learn that recent activity helps
+explain near-future demand. Its limitation is that the model handles the input
+as a sequence and does not explicitly separate spatial or contextual feature
+groups. In OccupAI, this matters because the parking condition is shaped not
+only by time but also by peak-period flags, rolling demand, and vehicle-type
+composition.
+
+The CNN-GRU with Attention model achieved an accuracy of 89.3\%, which was
+slightly lower than the LSTM result but still above the 80\% target. Its
+F1-score of 85.5\% suggests that the model learned useful classification
+behavior for free and occupied states, but its MAPE of 21.4\% shows that its
+numerical forecasts were less precise than the LSTM and Spatio-Temporal models.
+One possible explanation is that the attention mechanism emphasized selected
+time windows, but the available dataset was still relatively small for a more
+complex attention-based architecture. As a result, the model may have learned
+some local temporal features well while missing broader weekly patterns.
+
+\resultfigure{cnn_gru_actual_predicted.png}{0.82}
+{CNN-GRU with Attention Actual-versus-Predicted Vehicle Count}
+{fig:cnn_gru_actual_predicted}
+
+Figure~\ref{fig:cnn_gru_actual_predicted} shows that the CNN-GRU with
+Attention model captured many peaks but also produced some sharper prediction
+swings than the LSTM. This behavior is consistent with an attention-based model:
+it can react strongly to selected time windows, but when the available local
+dataset is limited, the model may assign too much weight to short-term
+fluctuations. For deployment, this means the CNN-GRU model is useful as a
+comparison model, but it is less stable than the final Spatio-Temporal model.
+
+\resultfigure{cnn_gru_loss_curve.png}{0.78}
+{Training and Validation Loss Curve of the CNN-GRU with Attention Model}
+{fig:cnn_gru_loss_curve}
+
+The CNN-GRU loss curve in Figure~\ref{fig:cnn_gru_loss_curve} confirms that the
+model learned quickly during the first epochs, then approached a low validation
+loss. The validation curve does not diverge strongly from the training curve,
+which suggests that the model remained usable. However, the higher forecasting
+error compared with LSTM and Spatio-Temporal results shows that low training
+loss alone does not guarantee the best operational forecast.
+
+The CNN-GRU with Attention model was expected to improve over the LSTM because
+attention can assign greater weight to more informative parts of an input
+sequence \cite{bahdanau2015attention}. In this experiment, however, the
+attention model did not outperform the simpler LSTM. This does not mean the
+attention mechanism failed entirely. Rather, it suggests that the available
+training data may not have been large enough for the additional model
+complexity to produce a stronger generalization advantage. A larger deployment
+dataset with more weeks of hourly records may allow this model to perform
+better in future versions.
+
+The Spatio-Temporal Dual-Branch model produced the strongest overall result,
+with 94.7\% accuracy, an $R^2$ of 0.8809, a MAPE of 12.7\%, an F1-score of
+89.9\%, and a 73.9\% improvement over the manual baseline. This means that the
+model explained a larger share of the variation in hourly vehicle demand and
+made more accurate predictions than the baseline and single-branch neural
+models. The result supports the design assumption that parking prediction is
+both temporal and contextual. Demand changes across time, but it is also shaped
+by peak-hour indicators, recent rolling behavior, and vehicle-composition
+features.
+
+\resultfigure{spatio_temporal_loss_curve.png}{0.78}
+{Training and Validation Loss Curve of the Spatio-Temporal Model}
+{fig:spatio_temporal_loss_curve}
+
+Figure~\ref{fig:spatio_temporal_loss_curve} shows the strongest convergence
+pattern among the tested deep-learning models. The training loss decreased
+rapidly at the start and then stabilized near the validation loss. This supports
+the model's reliability because the validation curve did not rise after the
+training curve improved. In other words, the model learned patterns that
+remained useful for unseen test data rather than only fitting the training
+partition.
+
+\resultfigure{spatio_temporal_residual_plot.png}{0.92}
+{Residual Plot of the Spatio-Temporal Forecasting Model}
+{fig:spatio_temporal_residual_plot}
+
+The residual plot in Figure~\ref{fig:spatio_temporal_residual_plot} provides a
+closer view of the model's error behavior. Most residuals are concentrated near
+zero, which means that many predictions were close to the actual observed
+vehicle counts. The larger residuals appear mostly during higher predicted
+vehicle counts, showing that peak periods remain harder to forecast than normal
+traffic periods. This is an expected limitation for parking demand because peak
+arrivals can be affected by external events not recorded in the dataset.
+
+The Spatio-Temporal model performed best because it matched the actual nature
+of the parking problem. Parking demand is temporal because it changes by hour,
+weekday, and recent history. It is also spatial and contextual because the
+available slots, virtual layout, vehicle types, and peak-hour indicators affect
+how demand appears in the system. The dual-branch model allowed these feature
+groups to be learned in parallel before being merged, which reduced the risk of
+forcing all information through a single recurrent path.
+
+This result supports the theoretical direction of spatio-temporal data mining,
+where patterns are interpreted through both location-related and time-related
+signals \cite{atluri2018}. It also agrees with related smart-parking work
+showing that deep learning can improve parking prediction when historical
+records are used as structured input \cite{canli2021b,elomiya2024}. The local
+contribution of OccupAI is that the model was applied to a Philippine urban
+parking facility with informal slot behavior, rather than only to a structured
+parking dataset.
+
+The main limitation of the Spatio-Temporal result is that the model was still
+validated on one site. Its strong performance shows that it learned the demand
+pattern of 105 Pe\~{n}afrancia Avenue well, but it does not automatically prove
+that the same weights will perform equally well in another facility. Before
+city-wide deployment, the model should be retrained or fine-tuned using data
+from additional lots with different layouts, vehicle mixes, and operating
+conditions.
+
+For SOP 3a, all neural-network models exceeded the 80\% accuracy requirement.
+The Spatio-Temporal model achieved the highest accuracy at 94.7\%, followed by
+LSTM at 90.2\% and CNN-GRU at 89.3\%. Figure~\ref{fig:sop3a_model_accuracy}
+presents the comparison.
+
+\resultfigure{sop3a_model_accuracy.png}{0.88}
+{Model Accuracy Comparison for Parking Availability Prediction (SOP 3a)}
+{fig:sop3a_model_accuracy}
+
+The accuracy graph confirms that the Spatio-Temporal model was the only model
+that clearly exceeded both the 80\% SOP target and the stronger internal target
+assigned to the optimized architecture. The gap between the Spatio-Temporal
+model and the regression baselines is especially important because it shows that
+the improvement did not come merely from adding more features. Instead, the
+model architecture itself contributed to better learning by combining temporal
+memory with convolutional feature extraction.
+
+For SOP 3b, forecasting error was measured using MAPE. A lower MAPE means that
+the predicted vehicle count is closer to the actual observed count. The
+Spatio-Temporal model produced a MAPE of 12.7\%, meeting the requirement of
+less than 15\% error for high-demand parking-zone prediction.
+
+\resultfigure{sop3b_mape.png}{0.88}
+{MAPE Comparison for High-Demand Parking Zone Prediction (SOP 3b)}
+{fig:sop3b_mape}
+
+The MAPE comparison shows a clear separation between the optimized model and
+the simpler baselines. Linear Regression and Ridge Regression had errors close
+to 40\%, which would be too high for operational decision support because the
+dashboard could overestimate or underestimate demand during important periods.
+The LSTM and CNN-GRU models reduced the error to around 20\%, but the
+Spatio-Temporal model was the only model that reached the target level. This
+supports its use as the primary model for demand forecasting in the OccupAI
+prototype.
+
+For the utilization objective, the Spatio-Temporal model produced the largest
+improvement over the manual baseline at 73.9\%, which is well above the required
+25\% improvement target.
+
+\resultfigure{sop3c_utilization_improvement.png}{0.82}
+{Improvement in Parking Space Utilization Compared with Manual Baseline (SOP 3c)}
+{fig:sop3c_utilization_improvement}
+
+\subsubsection{Confusion Matrix and Detection Reliability}
+
+The confusion matrix in Figure~\ref{fig:sop1a_detection_accuracy} provides a
+more detailed view of the detection output because it separates correct and
+incorrect classifications. Table~\ref{tab:confusion_matrix_interpretation}
+summarizes the values used in the evaluation.
+
+\begin{table}[H]
+\centering
+\caption{Confusion Matrix Summary for Parking State Detection}
+\label{tab:confusion_matrix_interpretation}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+\textbf{Metric} & \textbf{Value} & \textbf{Interpretation} \\
+\midrule
+True Negative & 444 & Free spaces correctly identified as free \\
+False Positive & 18 & Free spaces incorrectly identified as occupied \\
+False Negative & 74 & Occupied spaces incorrectly identified as free \\
+True Positive & 213 & Occupied spaces correctly identified as occupied \\
+Overall accuracy & 87.72\% & Detection performance exceeded the 85\% target \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The high true-negative count indicates that the system was generally reliable
+in recognizing free-space conditions. This is important for drivers because the
+main purpose of the system is to reduce uncertainty before they enter the
+parking area. The false-positive count was low, meaning that the system rarely
+marked a free space as occupied. In practice, this type of error may reduce the
+number of displayed available spaces, but it is less disruptive than directing a
+driver to a space that is already taken.
+
+The false-negative count requires more attention. A false negative in this
+context means that an occupied space may be treated as free. In real deployment,
+this can reduce user trust because a driver may be sent to a slot that is not
+actually available. This result shows why the prototype should include periodic
+refreshing, administrator correction, and additional camera calibration during
+deployment. Even though the overall accuracy exceeded the target, false
+negatives remain a practical limitation that must be controlled before full
+operational use.
+
+For drivers, the two error types have different consequences. A false positive
+is inconvenient because it hides a space that may actually be free; however, it
+does not usually send the driver to a wrong slot. A false negative is more
+serious because it can display a space as available even though a vehicle is
+already occupying it. In a small facility, repeated false negatives could cause
+circling, delay, and loss of confidence in the application. This is why the
+system should favor conservative availability reporting during uncertain
+detections.
+
+The detection result also relates to the reviewed vision-based parking
+literature. Public parking image datasets and vision-based slot-detection
+studies show that camera systems are feasible, but they are affected by
+lighting variation, occlusion, camera angle, and slot geometry
+\cite{dealmeida2015pklot,grbic2023apsdoc,kumar2023review}. The OccupAI result
+confirms this pattern in a local context: the system exceeded the target
+accuracy, but errors still occurred because an unlined parking area is harder
+to interpret than a structured dataset with fixed parking slots.
+
+The immediate limitation of the detection result is that it was evaluated under
+prototype conditions. A longer field test using the actual camera position,
+changing daylight, rainy weather, and different vehicle arrangements is still
+needed. The model should also log uncertain detections so that the
+administrator can review repeated error cases and adjust the virtual slot
+configuration.
+
+\subsubsection{Occupancy, Pricing, and Revenue Results}
+
+Notebook 2 extended the analysis beyond vehicle-count forecasting by training
+models for occupancy percentage, dynamic pricing, and revenue forecasting.
+These models are important because smart parking does not only require knowing
+whether spaces are free. It also requires estimating how full the facility is,
+how pricing may respond to demand, and how future revenue may change under
+different demand conditions.
+
+\begin{table}[H]
+\centering
+\caption{Notebook 2 Occupancy, Pricing, and Revenue Model Results}
+\label{tab:notebook2_results}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Model / Task} & \textbf{$R^2$} & \textbf{Accuracy} & \textbf{Result Interpretation} \\
+\midrule
+Occupancy LSTM & 0.909 & 91.53\% & Strong occupancy prediction within the target range \\
+Dynamic Pricing Random Forest & -- & 80.34\% & Met the 80\% decision-support target \\
+Revenue LSTM & 0.232 & 83.02\% & Acceptable short-term revenue estimate, but lower explanatory power \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\resultfigure{notebook2_accuracy_summary.png}{0.78}
+{Accuracy Summary of the Occupancy, Pricing, and Revenue Models}
+{fig:notebook2_accuracy_summary}
+
+Figure~\ref{fig:notebook2_accuracy_summary} shows that all three Notebook 2
+models reached or exceeded the 80\% SOP target. The occupancy model had the
+largest margin above the target, while pricing and revenue were closer to the
+minimum acceptable threshold. This result is reasonable because occupancy is
+directly derived from vehicle volume and lot capacity, while pricing and revenue
+depend on additional operational assumptions.
+
+The occupancy model produced the strongest result in Notebook 2, with an $R^2$
+of 0.909 and an accuracy of 91.53\%. This is expected because occupancy
+percentage was directly related to hourly vehicle volume and recent vehicle
+history. The inclusion of lagged occupancy, lagged vehicle count, and rolling
+averages gave the model strong short-term signals. For actual deployment, this
+means the system can estimate how full the facility is even when raw vehicle
+entries fluctuate by hour.
+
+\resultfigure{occupancy_predictor_actual_predicted.png}{0.78}
+{Actual-versus-Predicted Occupancy Percentage}
+{fig:occupancy_predictor_actual_predicted}
+
+The occupancy forecast in Figure~\ref{fig:occupancy_predictor_actual_predicted}
+tracks most low, moderate, and high occupancy periods. This is important for
+driver-facing use because occupancy percentage is easier to understand than raw
+vehicle count. A driver or operator can quickly interpret whether the lot is
+lightly used, nearing capacity, or already congested. The remaining deviations
+near sharp occupancy peaks indicate that sudden arrivals still require frequent
+camera refreshes and updated backend logs.
+
+This result also shows why occupancy forecasting is different from raw
+vehicle-count forecasting. Vehicle count estimates the number of entering
+vehicles per hour, while occupancy percentage translates demand into a capacity
+condition that is easier to act on. In the actual parking operation, a 90\%
+occupancy estimate is more meaningful to a driver than a prediction of a
+specific number of vehicles per hour because it immediately signals congestion
+risk. However, the result depends on the assumed lot capacity and on the virtual
+slot configuration used by the system. If the operator changes the parking
+layout, accepts a different mix of motorcycles and cars, or modifies the usable
+space inside the facility, the occupancy model and its capacity threshold should
+be recalibrated.
+
+The dynamic-pricing model achieved 80.34\% accuracy. This result meets the 80\%
+target, but it should be interpreted as a decision-support result rather than a
+final pricing policy. The pricing target was generated using rule-based demand
+conditions, including occupancy thresholds, Monday adjustment, weekend
+discounts, and a price range between \textpeso 15 and \textpeso 50. Therefore,
+the model shows that machine learning can reproduce and generalize the pricing
+logic, but actual pricing decisions should still be reviewed by the facility
+operator before deployment.
+
+\resultfigure{pricing_feature_importance.png}{0.82}
+{Feature Importance of the Dynamic Pricing Random Forest Model}
+{fig:pricing_feature_importance}
+
+Figure~\ref{fig:pricing_feature_importance} shows that the one-hour vehicle lag
+was the dominant pricing feature. This means the pricing recommendation was most
+influenced by the most recent observed demand, which is appropriate for a
+dynamic parking setting because price changes should respond to current
+pressure rather than only to the calendar. Rolling vehicle and occupancy
+features also contributed, but their lower importance suggests that immediate
+demand had stronger predictive value than broader historical averages.
+
+The pricing result should also be interpreted carefully because the model was
+trained on a computed dynamic-pricing target, not on real customer responses to
+price changes. Its 80.34\% accuracy indicates that the Random Forest model can
+approximate the proposed pricing logic within the selected tolerance, but it
+does not prove that the recommended rates are economically optimal or acceptable
+to drivers. For deployment, this means the pricing model should remain advisory:
+the system may recommend a rate, but the administrator should still decide
+whether the recommendation is fair, legal, and appropriate for the local parking
+context.
+
+The revenue model achieved 83.02\% accuracy but had a lower $R^2$ value of
+0.232. This difference indicates that the model produced acceptable short-term
+forecast values within the selected tolerance range, but it explained less of
+the total variation in daily revenue. Daily revenue is affected not only by
+vehicle count but also by irregular customer behavior, operating conditions,
+pricing changes, and possible unrecorded external factors. Because the revenue
+model used fewer daily records than the hourly models, its result should be
+treated as a preliminary forecasting tool rather than a definitive revenue
+prediction model.
+
+\resultfigure{revenue_forecaster_actual_predicted.png}{0.78}
+{Actual-versus-Predicted Daily Revenue from the Revenue LSTM Model}
+{fig:revenue_forecaster_actual_predicted}
+
+Figure~\ref{fig:revenue_forecaster_actual_predicted} explains why the revenue
+model reached the accuracy tolerance while still having a lower $R^2$. The
+predicted line follows the general rise and fall of daily revenue, but it does
+not fully capture the highest spikes and deepest drops. For facility planning,
+this result is still useful because it provides an approximate short-term
+revenue range. For financial forecasting, however, the model should be improved
+with more daily records and additional variables such as holidays, nearby
+events, weather, and temporary road conditions.
+
+This limitation is expected because revenue is less directly observable than
+occupancy. Occupancy depends mainly on vehicle volume and capacity, while
+revenue also depends on duration of stay, pricing rules, payment behavior, and
+special demand conditions. The lower $R^2$ therefore does not automatically mean
+that the revenue model is useless; rather, it shows that revenue forecasting is
+a more complex operational problem than occupancy prediction. In the current
+prototype, the revenue forecast is best used for short-term planning and trend
+awareness, not for exact financial projection.
+
+\begin{table}[H]
+\centering
+\caption{Seven-Day Revenue Forecast from the Revenue LSTM Model}
+\label{tab:seven_day_revenue_forecast}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Forecast Date} & \textbf{Predicted Revenue} \\
+\midrule
+Thursday, 02/19 & \textpeso 3,775 \\
+Friday, 02/20 & \textpeso 3,743 \\
+Saturday, 02/21 & \textpeso 2,339 \\
+Sunday, 02/22 & \textpeso 3,558 \\
+Monday, 02/23 & \textpeso 2,234 \\
+Tuesday, 02/24 & \textpeso 3,607 \\
+Wednesday, 02/25 & \textpeso 3,565 \\
+\midrule
+\textbf{Total} & \textbf{\textpeso 22,820} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\resultfigure{seven_day_revenue_forecast.png}{0.78}
+{Seven-Day Revenue Forecast Produced by the Revenue Model}
+{fig:seven_day_revenue_forecast}
+
+The seven-day forecast suggests an expected total revenue of \textpeso 22,820
+for the next forecast week. The lowest predicted value appears on Monday,
+February 23, while the highest predicted value appears on Thursday, February 19.
+These values should not be interpreted as guaranteed revenue. Instead, they
+provide planning estimates that can help the operator anticipate staffing,
+monitoring, and pricing decisions for the coming week.
+
+The graph in Figure~\ref{fig:seven_day_revenue_forecast} makes the weekly
+pattern easier to interpret than the table alone. The predicted dip on Monday
+shows that the model does not simply assign the same revenue level to each day.
+It produces day-specific estimates based on previous revenue, recent rolling
+behavior, and day-of-week features. This is useful for operational planning, but
+the forecast should be refreshed as soon as new daily revenue records become
+available.
+
+Operationally, this seven-day output should be treated as a rolling estimate.
+After each day of actual transactions, the new daily revenue should be inserted
+into the database and the forecast should be regenerated. This rolling procedure
+is important because a single unexpected event, such as nearby traffic changes,
+weather disruption, or unusually high parking demand, can shift the following
+days' estimates. Thus, the forecast is most useful when it is continuously
+updated rather than printed once and treated as fixed.
+
+\subsubsection{Practical Implications for OccupAI Deployment}
+
+The results show that the most useful model for real-time decision support is
+the Spatio-Temporal Dual-Branch model because it produced the best combination
+of accuracy, error reduction, F1-score, and utilization improvement. In the
+actual OccupAI workflow, this model can support the dashboard by forecasting
+high-demand periods and warning administrators when the facility is likely to
+approach capacity.
+
+The occupancy model can support a simpler operational question: how full is the
+parking area likely to be in the next period? This is useful for both drivers
+and administrators because occupancy percentage is easier to interpret than raw
+vehicle count. The pricing model can support rate recommendations, while the
+revenue model can support short-term planning. Together, these models show that
+OccupAI can function not only as a detection system but also as an analytics
+platform for parking management.
+
+\subsubsection{Limitations of the Results}
+
+Several limitations should be considered when interpreting the results. First,
+the dataset was based on one parking facility, so the learned demand patterns
+may not immediately generalize to other locations with different vehicle mixes,
+pricing rules, or operating hours. Second, the hourly dataset was derived from
+historical parking records and engineered features, so future deployment should
+collect native hourly sensor logs to strengthen model reliability. Third, the
+dynamic-pricing target was generated from a rule-based policy, meaning that the
+pricing result evaluates the model's ability to learn the proposed policy rather
+than actual market acceptance of dynamic pricing. Finally, the revenue model was
+trained on a shorter daily sequence than the hourly models, which helps explain
+why its $R^2$ was lower despite meeting the selected accuracy tolerance.
+
+\section{Design and System Plans}
+
+OccupAI is organized as a client--server system for two main user groups:
+drivers who need parking information and operators who manage the facility.
+The YOLOv8 detection engine reads camera frames and classifies parking areas
+using object detection and overlap checks. The \texttt{smart\_fit\_slots()}
+routine then estimates virtual parking slots based on available space and
+vehicle dimensions ($2.3\,\mathrm{m} \times 4.5\,\mathrm{m}$). Results are exposed
+through FastAPI REST endpoints for the dashboard and Flutter application, while
+the database stores accounts, roles, slot layouts, occupancy logs, refresh
+tokens, and administrative records.
+
+\subsection{System Architecture}
+
+The architecture separates interface components from backend processing. The
+client side includes the Flutter mobile application, web dashboard, camera
+stream, and YOLOv8n detection input. The server side handles authentication,
+API requests, database communication, and prediction services. Parking logs and
+slot-configuration records preserve both current availability and historical
+data, while the forecasting model supplies peak-demand estimates.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,keepaspectratio]{occupai_system_architecture.png}
+\caption{System Architecture of the OccupAI Platform}
+\label{fig:occupai_system_architecture}
+\end{figure}
+
+\subsection{Data Flow Diagram Level 0}
+
+The Level 0 data flow diagram shows OccupAI as one main decision-support
+process. It receives driver requests, camera-based occupancy updates, and
+administrator inputs. In return, the system provides slot availability,
+parking-zone details, payment confirmation, settings updates, reports, and
+records needed for facility management.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,keepaspectratio]{occupai_dfd_level_0.png}
+\caption{Data Flow Diagram Level 0 of the OccupAI System}
+\label{fig:occupai_dfd_level_0}
+\end{figure}
+
+\subsection{Data Flow Diagram Level 1}
+
+The Level 1 diagram expands the system into its internal processes. Camera
+frames move through the YOLO module, detected results are used by the
+prediction component, and parking-space management stores the current slot
+state. Recommendation processing supports driver searches, payment processing
+records cash transactions, and the administration process manages users,
+reports, and oversight functions. These processes exchange data with logs,
+historical model records, slot records, payment records, and account records.
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{occupai_dfd_level_1.png}
+\caption{Data Flow Diagram Level 1 of the OccupAI System}
+\label{fig:occupai_dfd_level_1}
+\end{figure}
+\end{landscape}
+
+\subsection{Use Case Description}
+
+The use case design describes the actions available to drivers and operators.
+Drivers can register, log in, view available spaces, check current pricing,
+review peak-hour information, and proceed to the parking facility. Operators
+and administrators can monitor occupancy, correct availability when needed,
+configure settings, and review analytics and revenue information.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,keepaspectratio]{occupai_use_case_diagram.png}
+\caption{Use Case Diagram of the OccupAI Decision-Support System}
+\label{fig:occupai_use_case}
+\end{figure}
+
+\subsection{Entity-Relationship Design}
+
+The entity-relationship design separates common account data from role-specific
+records. The \texttt{user} table contains shared profile and authentication
+fields, while \texttt{drivers}, \texttt{admins}, and \texttt{owner} contain
+role-dependent details. The \texttt{refresh\_token} table supports session
+management. Parking operations are represented through \texttt{slot\_config}
+for virtual slot layouts and \texttt{parking\_logs} for periodic snapshots of
+total slots, occupied slots, free slots, lot-full status, and occupancy
+percentage. This structure supports monitoring, reporting, dynamic pricing, and
+historical analysis.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,keepaspectratio]{occupai_erd.png}
+\caption{Entity-Relationship Diagram of the OccupAI Database}
+\label{fig:occupai_erd}
+\end{figure}
+
+\subsection{Driver System Flow}
+
+The driver flow starts when a user opens the mobile or web application and
+authenticates. The system then displays current parking availability and the
+active parking rate. If no slot is free, the driver may refresh, wait, or leave
+the workflow. If a slot is available, the driver proceeds to the facility, where
+camera-based detection records the vehicle's parking event. Upon exit, the
+system computes the fee, records the cash payment process, and returns the
+transaction confirmation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{occupai_driver_system_flow.png}
+\caption{Driver System Flow for OccupAI}
+\label{fig:driver_system_flow}
+\end{figure}
+
+\subsection{Administrator System Flow}
+
+The administrator flow begins with dashboard login. The administrator reviews
+occupancy status, current rates, and camera-based detection results. The system
+then checks the occupancy threshold: high occupancy applies surge pricing, while
+low occupancy applies an idle-demand discount. The selected rate is saved and
+shown on the dashboard. Administrators may also monitor revenue, record cash
+payments, verify receipts, update transaction status, generate reports, and log
+out after saving session data.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{occupai_admin_system_flow.png}
+\caption{Administrator System Flow for OccupAI}
+\label{fig:admin_system_flow}
+\end{figure}
+
+\clearpage
+
+\section{Summary of Findings}
+
+Based on the system testing, historical parking dataset, model training results,
+and prototype evaluation, the following findings were obtained:
+
+\begin{enumerate}
+  \item In terms of system performance, OccupAI met the required response and
+  reliability targets. The YOLOv8n detection module processed parking scenes at
+  5--30 FPS, produced an average detection cycle of 2.1 seconds, and delivered
+  availability updates within the 5-second requirement. The system also reached
+  96\% uptime, exceeding the 95\% target for peak-period operation.
+
+  \item The camera-based detection and virtual slot approach achieved 87.72\%
+  accuracy, exceeding the 85\% target for parking-space availability detection.
+  The confusion matrix showed 444 true negatives, 213 true positives, 18 false
+  positives, and 74 false negatives. This means that the system was generally
+  reliable in identifying free and occupied spaces, although false negatives
+  remain important because they may cause the system to display an occupied
+  space as available.
+
+  \item The historical parking records showed clear demand patterns at the study
+  site. The dataset contained 276 daily records, 35,743 logged vehicles, an
+  average volume of 130 vehicles per day, and total recorded revenue of
+  \textpeso 942,110. Monday was the busiest day, with an average of 144 vehicles,
+  while Saturday was the quietest day, with an average of 85 vehicles. The
+  highest demand occurred from 8:00--9:00 AM, which accounted for about 18\% of
+  the daily traffic volume.
+
+  \item The vehicle distribution confirmed that the study site is strongly
+  motorcycle-dominant. Motorcycles accounted for 94.1\% of recorded entries,
+  while 4-wheel cars and 3-wheel e-bikes accounted for 3.0\% and 2.9\%,
+  respectively. This finding supports the need for a virtual slot strategy
+  because the actual parking layout changes depending on vehicle size and
+  arrangement.
+
+  \item Among the vehicle-count forecasting models, the Spatio-Temporal
+  Dual-Branch model produced the best performance. It achieved 94.7\% accuracy,
+  an $R^2$ value of 0.8809, a MAPE of 12.7\%, an F1-score of 89.9\%, and a
+  73.9\% improvement over the baseline. This result shows that combining
+  temporal demand patterns with spatial and contextual features produced better
+  predictions than using linear or single-sequence models alone.
+
+  \item The LSTM and CNN-GRU with Attention models also performed above the
+  target level, but their results were lower than the Spatio-Temporal model.
+  The LSTM achieved 90.2\% accuracy and an $R^2$ value of 0.8126, while the
+  CNN-GRU with Attention achieved 89.3\% accuracy and an $R^2$ value of 0.7722.
+  The regression baselines performed lower, with Linear Regression and Ridge
+  Regression producing high MAPE values of 39.6\% and 40.1\%. This confirms that
+  the parking demand pattern at the site is nonlinear and requires sequence-aware
+  modeling.
+
+  \item The occupancy, pricing, and revenue models provided additional
+  management insights. The Occupancy LSTM achieved an $R^2$ value of 0.909 and
+  91.53\% accuracy, making it useful for estimating how full the facility is.
+  The Dynamic Pricing Random Forest model achieved 80.34\% accuracy, indicating
+  that it can reproduce the proposed rule-based pricing logic as a
+  decision-support tool. The Revenue LSTM achieved 83.02\% accuracy but had a
+  lower $R^2$ value of 0.232, showing that revenue forecasting is useful for
+  short-term planning but still requires more daily records and external
+  variables.
+
+  \item The seven-day revenue forecast produced a total predicted revenue of
+  \textpeso 22,820. This result can assist the operator in planning staffing,
+  monitoring, and pricing decisions, but it should be treated as a rolling
+  forecast that must be updated when new daily records become available.
+
+  \item The overall prototype demonstrates that OccupAI is technically feasible
+  as a smart parking decision-support system for the selected facility. The
+  system can detect vehicle presence, estimate available spaces without painted
+  markings, store parking logs, generate forecasts, support pricing analysis,
+  and present information through a backend, dashboard, and mobile application.
+  However, broader field deployment, longer live testing, and full user
+  satisfaction evaluation are still needed before large-scale implementation.
+\end{enumerate}
+
+\section{Recommendations}
+
+\begin{enumerate}
+  \item The system should undergo a supervised pilot deployment at Javelleno's
+  Parking Lot before it is used for full daily operation. During the pilot,
+  administrators should monitor detection accuracy, false positives, false
+  negatives, response time, uptime, and user feedback so that the system can be
+  adjusted under real operating conditions.
+
+  \item Future versions should collect native hourly occupancy logs directly
+  from the deployed system instead of relying only on temporally disaggregated
+  historical records. Additional variables such as weather, holidays, nearby
+  events, road conditions, vehicle duration of stay, and payment records should
+  also be recorded to improve forecasting and revenue analysis.
+
+  \item The camera-based detection module should be tested using outdoor IP
+  cameras under different lighting, rain, glare, camera-angle, and vehicle
+  arrangement conditions. The system should also store uncertain detections so
+  that administrators can review repeated error cases and improve calibration.
+
+  \item The virtual slot generation module should be recalibrated whenever the
+  parking layout changes. Since the facility is motorcycle-dominant, the system
+  should allow the operator to adjust capacity assumptions, vehicle dimensions,
+  and usable-space boundaries according to actual parking behavior.
+
+  \item The Spatio-Temporal Dual-Branch model should be used as the primary
+  forecasting model for vehicle-count prediction because it produced the best
+  overall performance. However, LSTM, CNN-GRU with Attention, and regression
+  baselines should still be retained for comparison during retraining and future
+  model monitoring.
+
+  \item The dynamic-pricing model should be treated as an advisory tool rather
+  than an automatic price setter. Before actual pricing changes are implemented,
+  the operator should validate whether the recommended rates are fair,
+  acceptable to drivers, and appropriate for local parking regulations and
+  business conditions.
+
+  \item A larger user satisfaction evaluation should be conducted during the
+  pilot deployment. The evaluation should measure driver satisfaction, perceived
+  accuracy of availability information, search-time reduction, interface
+  usability, and parking-search stress using the prepared survey or PSSUQ-based
+  instrument.
+
+  \item After the system becomes stable at the original site, it should be tested
+  in additional high-demand parking areas in Naga City. Multi-site testing will
+  determine whether the model can generalize to other layouts, vehicle mixes,
+  camera positions, and operating conditions.
+
+  \item The Flutter application may be extended with reservation, notification,
+  and route-guidance features only after real-time detection accuracy and
+  availability updates remain stable during live use.
+\end{enumerate}
+
+%-----------------------------
+% References
+%-----------------------------
+\clearpage
+
+\printbibliography
+
+\clearpage
+
+\chapter*{Curriculum Vitae}
+
+\noindent\textbf{Justin Jon Malate}\\
+College of Computer Studies, Naga College Foundation, Inc.\\[1em]
+\noindent\textbf{John Paul Cambiado}\\
+College of Computer Studies, Naga College Foundation, Inc.\\[1em]
+\noindent\textbf{Eduardo Nayawan Jr.}\\
+College of Computer Studies, Naga College Foundation, Inc.\\[1em]
+\noindent\textbf{Romeer John Villanueva}\\
+College of Computer Studies, Naga College Foundation, Inc.
+
+\clearpage
+
+\chapter*{Appendices}
+
+\noindent\textbf{Appendix A.} Survey Questionnaire for Drivers\\[0.5em]
+\noindent\textbf{Appendix B.} Stakeholder Discussion Guide\\[0.5em]
+\noindent\textbf{Appendix C.} System Evaluation Checklist\\[0.5em]
+\noindent\textbf{Appendix D.} Source Code Documentation\\[0.5em]
+\noindent\textbf{Appendix E.} Parking Data Sample Records
+
+\end{document}

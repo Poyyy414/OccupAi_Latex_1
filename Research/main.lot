@@ -1,0 +1,18 @@
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Summary of reviewed literature and relevance to OccupAI}}{5}{}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Historical Parking Dataset Profile}}{15}{}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Feature Groups Used in the Prepared Training Dataset}}{16}{}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces General Training Configuration of the OccupAI Predictive Models}}{17}{}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Model-Specific Training Settings}}{18}{}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces OccupAI System Components}}{23}{}%
+\contentsline {table}{\numberline {2.6}{\ignorespaces OccupAI System Modules}}{24}{}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces OccupAI System Performance Summary}}{32}{}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Historical Parking Data Summary (Nov 2024 -- Feb 2026)}}{32}{}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Vehicle Type Distribution}}{32}{}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Deep Learning Model Performance Targets}}{33}{}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Vehicle Count Forecasting Model Results}}{33}{}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Confusion Matrix Summary for Parking State Detection}}{44}{}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Notebook 2 Occupancy, Pricing, and Revenue Model Results}}{46}{}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Seven-Day Revenue Forecast from the Revenue LSTM Model}}{50}{}%

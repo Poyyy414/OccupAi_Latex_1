@@ -1,0 +1,30 @@
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Theoretical Framework of the Study}}{7}{}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Conceptual Framework of the OccupAI System}}{8}{}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Agile Software Development Process}}{29}{}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Confusion Matrix for Parking Space Availability Detection (SOP 1a)}}{31}{}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Linear Regression Actual-versus-Predicted Vehicle Count}}{34}{}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Baseline Linear Regression Compared with the Best Spatio-Temporal Model}}{35}{}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces LSTM Forecasting Actual-versus-Predicted Vehicle Count}}{36}{}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Training and Validation Loss Curve of the LSTM Forecasting Model}}{37}{}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces CNN-GRU with Attention Actual-versus-Predicted Vehicle Count}}{38}{}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Training and Validation Loss Curve of the CNN-GRU with Attention Model}}{39}{}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Training and Validation Loss Curve of the Spatio-Temporal Model}}{40}{}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Residual Plot of the Spatio-Temporal Forecasting Model}}{40}{}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Model Accuracy Comparison for Parking Availability Prediction (SOP 3a)}}{42}{}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces MAPE Comparison for High-Demand Parking Zone Prediction (SOP 3b)}}{43}{}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Improvement in Parking Space Utilization Compared with Manual Baseline (SOP 3c)}}{44}{}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Accuracy Summary of the Occupancy, Pricing, and Revenue Models}}{46}{}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Actual-versus-Predicted Occupancy Percentage}}{47}{}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Feature Importance of the Dynamic Pricing Random Forest Model}}{48}{}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces Actual-versus-Predicted Daily Revenue from the Revenue LSTM Model}}{49}{}%
+\contentsline {figure}{\numberline {3.17}{\ignorespaces Seven-Day Revenue Forecast Produced by the Revenue Model}}{50}{}%
+\contentsline {figure}{\numberline {3.18}{\ignorespaces System Architecture of the OccupAI Platform}}{53}{}%
+\contentsline {figure}{\numberline {3.19}{\ignorespaces Data Flow Diagram Level 0 of the OccupAI System}}{54}{}%
+\contentsline {figure}{\numberline {3.20}{\ignorespaces Data Flow Diagram Level 1 of the OccupAI System}}{55}{}%
+\contentsline {figure}{\numberline {3.21}{\ignorespaces Use Case Diagram of the OccupAI Decision-Support System}}{56}{}%
+\contentsline {figure}{\numberline {3.22}{\ignorespaces Entity-Relationship Diagram of the OccupAI Database}}{57}{}%
+\contentsline {figure}{\numberline {3.23}{\ignorespaces Driver System Flow for OccupAI}}{58}{}%
+\contentsline {figure}{\numberline {3.24}{\ignorespaces Administrator System Flow for OccupAI}}{59}{}%
