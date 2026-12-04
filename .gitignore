@@ -1,0 +1,33 @@
+# LaTeX build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.toc
+*.synctex.gz
+*.pdf
+
+# Local compiler/cache directories
+Research/.miktex-config/
+Research/.miktex-data/
+Research/.miktex-install/
+Research/build_photo/
+Research/compile-output.txt
+Research/main_clean.*
+Research/main_pssuq.*
+Research/main_reservation.*
+Research/main.aux.interrupted*
+
+# Personal and non-template materials
+Research/JohnPaulCambiado_Picture*
+Research/images/partner_appendices/
+*.docx
+.claude/
+.vscode/

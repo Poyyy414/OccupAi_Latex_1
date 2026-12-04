@@ -15,21 +15,34 @@
   left=1.5in,
   right=1in,
   top=1in,
-  bottom=1in
+  bottom=1.25in
 }
 
-% Page numbering
+% Page numbering (upper right corner; first page of each chapter is silent)
 \usepackage{fancyhdr}
+% Both styles are defined via \fancypagestyle so each re-asserts its own
+% header/footer content every time it is invoked. Defining "fancy" with a
+% bare \fancyhf{}/\fancyhead outside \fancypagestyle shares fancyhdr's
+% underlying storage with "plain": once a "plain" page runs its own
+% \fancyhf{} (to stay blank), it silently wipes "fancy"'s page number too,
+% since "fancy" never re-populates itself with page style calls.
+\fancypagestyle{fancy}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[R]{\thepage}%
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
 \pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyhead[R]{\thepage}
 \setlength{\headheight}{14.5pt}
 
 % Avoid widow and orphan (no hanging pages)
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
+\raggedbottom
 
 % Chapter formatting (remove 'Chapter' word)
 \usepackage{titlesec}
@@ -64,6 +77,7 @@
 % Paragraph formatting
 \setlength{\parskip}{6pt}
 \setlength{\parindent}{0.5in}
+\setlength{\emergencystretch}{3em}
 
 % --- Precise Spacing Control ---
 \usepackage{titlesec}

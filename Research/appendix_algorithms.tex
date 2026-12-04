@@ -1,0 +1,131 @@
+\clearpage
+\noindent\textbf{Appendix O: OccupAI System Algorithms}\par\medskip
+
+\begingroup
+\small
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\baselineskip}{13pt}
+\setlist[enumerate]{label=\arabic*:, leftmargin=0.42in, itemsep=0.5pt, topsep=1pt, parsep=0pt, partopsep=0pt}
+\newcommand{\algorithmheading}[1]{%
+  \vspace{0.8em}\noindent{\large\bfseries #1}\par\vspace{0.2em}}
+\newcommand{\algorithmheader}[3]{%
+  \noindent\rule{\linewidth}{0.55pt}\par
+  \vspace{0.05em}\noindent\textbf{Algorithm #1}\enspace #2\par
+  \noindent\rule{\linewidth}{0.35pt}\par
+  \vspace{0.1em}\noindent\textbf{Require:}\enspace #3\par}
+\newcommand{\algorithmensure}[1]{%
+  \noindent\textbf{Ensure:}\enspace #1\par}
+\newcommand{\algorithmend}{%
+  \noindent\rule{\linewidth}{0.55pt}\par}
+
+\algorithmheading{YOLOv8n Object Detection Algorithm}
+\algorithmheader{1}{Vehicle Detection from a Camera Frame}{Camera frame $F$; configured toy-vehicle weights $W$; confidence threshold $\tau$; camera role $r$.}
+\algorithmensure{Detected vehicle bounding boxes $B$ and corresponding vehicle types $T$.}
+\begin{enumerate}
+  \item Load the configured YOLO model $W$ and validate its class names.
+  \item Read frame $F$ from the camera.
+  \item Determine the vehicle classes allowed for camera role $r$.
+  \item Run YOLO inference on $F$ using the allowed classes and threshold $\tau$.
+  \item Initialize $B$ and $T$ as empty lists.
+  \item For each predicted box $b$, if $\operatorname{confidence}(b) > \tau$ and its class is allowed for $r$, add $b$ to $B$ and its vehicle type to $T$.
+  \item Return $B$ and $T$.
+\end{enumerate}
+\algorithmend
+
+\algorithmheading{MOG2 Background Subtraction Algorithm}
+\algorithmheader{2}{Foreground-Based Occupancy Support}{Camera frames $F$; MOG2 background model $M$; configured foreground option.}
+\algorithmensure{Foreground mask $G$ for optional use in occupancy assignment.}
+\begin{enumerate}
+  \item Initialize $M$ using \texttt{createBackgroundSubtractorMOG2}.
+  \item Warm up the background model with camera frames.
+  \item For each incoming frame $F$, apply $M$ to obtain foreground mask $G$.
+  \item Process $G$ to reduce noise as configured.
+  \item When background occupancy support is enabled, pass $G$ to the slot-assignment routine.
+  \item Return $G$.
+\end{enumerate}
+\algorithmend
+
+\clearpage
+\noindent\textbf{Appendix O: OccupAI System Algorithms (continued)}\par\medskip
+\algorithmheading{IoU and Overlap-Based Slot Assignment Algorithm}
+\algorithmheader{3}{Assign Detected Vehicles to Parking Slots}{Slot rectangles $S$; detected boxes $B$; optional foreground mask $G$; minimum score $\tau$.}
+\algorithmensure{Occupancy state $O$ for each slot.}
+\begin{enumerate}
+  \item Set every slot in $O$ to unoccupied.
+  \item Combine detected boxes with foreground boxes when enabled, then remove duplicate or overlapping candidate boxes.
+  \item For each candidate box $b$, score $b$ against every slot using overlap and centre position.
+  \item Let $s$ be the slot with the highest score. If a best slot exists and its score is at least $\tau$, mark $O[s]$ as occupied.
+  \item If foreground support is enabled and no candidates exist, evaluate each slot using the foreground mask.
+  \item Return $O$ and the candidate boxes.
+\end{enumerate}
+\algorithmend
+
+\algorithmheading{Fixed Geometry-Based Parking Layout Algorithm}
+\algorithmheader{4}{Scale Saved Parking Rectangles}{Frame width $W$; frame height $H$; camera role $r$; saved normalized layout $L$.}
+\algorithmensure{Slot rectangles $S$ in frame coordinates.}
+\begin{enumerate}
+  \item Load the saved normalized layout $L$ for camera role $r$.
+  \item Validate the role, slot identifiers, and normalized rectangles.
+  \item For each slot $s$ and normalized rectangle $(x_1,y_1,x_2,y_2)$ in $L$, scale the $x$-coordinates by $W$ and the $y$-coordinates by $H$.
+  \item Round and clamp the rectangle to the frame bounds, then store the scaled rectangle in $S[s]$.
+  \item Return $S$; changing demand does not alter the fixed layout.
+\end{enumerate}
+\algorithmend
+
+\clearpage
+\noindent\textbf{Appendix O: OccupAI System Algorithms (continued)}\par\medskip
+\algorithmheading{Demand Classification Algorithm}
+\algorithmheader{5}{Classify Parking Demand (Proposed Description)}{Occupancy percentage $p$ and forecasted vehicle count $v$.}
+\algorithmensure{Demand label $d \in \{\text{LOW}, \text{NORMAL}, \text{BUSY}, \text{HIGH}\}$.}
+\begin{enumerate}
+  \item Read the current occupancy percentage $p$ and forecast $v$.
+  \item When the required inputs are unavailable, return an unavailable state or the configured fallback.
+  \item Compare $p$ and $v$ against approved demand thresholds.
+  \item Select the corresponding demand label $d$ and return it without changing the physical slot layout.
+\end{enumerate}
+\textit{Implementation note:} The fixed-layout module defines demand labels but does not contain the stated \texttt{compute\_demand} function. Thresholds and automated classification must be verified before this algorithm is claimed as implemented.
+\par\algorithmend
+
+\algorithmheading{Time-Series Forecasting Algorithm}
+\algorithmheader{6}{Predict Vehicle Count and Occupancy}{Historical parking logs $H$; available trained models and scalers; active capacity $C$.}
+\algorithmensure{Vehicle-count and occupancy forecasts when model inputs are available.}
+\begin{enumerate}
+  \item Load the trained forecasting models and available scalers.
+  \item Prepare historical features from $H$ in the expected model format, scale them, and construct the latest input sequence.
+  \item For each available vehicle-count model, predict the next value and reverse scaling when required.
+  \item Use the configured primary model and constrain results to valid capacity $C$.
+  \item Prepare occupancy-model features and predict occupancy when available.
+  \item Return the available forecasts and their model information.
+\end{enumerate}
+\algorithmend
+
+\clearpage
+\noindent\textbf{Appendix O: OccupAI System Algorithms (continued)}\par\medskip
+\algorithmheading{Dynamic Pricing Algorithm}
+\algorithmheader{7}{Calculate the Server-Side Parking Price}{Vehicle type; configured base rate; occupancy data; date; duration; approved discount.}
+\algorithmensure{Server-calculated regular price and applicable final amount.}
+\begin{enumerate}
+  \item Load the configured base rate and pricing mode.
+  \item When an administrator price override applies, use the override.
+  \item Otherwise, when occupancy data is unavailable, use the base rate; else determine occupancy and day-of-week multipliers and calculate the dynamic rate.
+  \item Apply the configured daily, weekly, or monthly pricing arrangement.
+  \item Apply an approved PWD or Senior Citizen discount when eligible.
+  \item Recalculate on the server; do not trust a client-submitted amount.
+  \item Return the regular price, discount, and final amount.
+\end{enumerate}
+\algorithmend
+
+\algorithmheading{Revenue Forecasting Algorithm}
+\algorithmheader{8}{Generate an Operational Revenue Forecast}{Prediction-data policy; historical occupancy logs or training data; capacity; pricing rules.}
+\algorithmensure{Estimated revenue by weekday and today, with the data source.}
+\begin{enumerate}
+  \item When the live-history policy permits and sufficient log data is available, aggregate occupied vehicles by day and hour.
+  \item Estimate hourly revenue using the server pricing formula, aggregate daily estimates, and derive weekday averages.
+  \item Otherwise, use the historical-training formula forecast when available.
+  \item Return the estimated revenue and data source.
+\end{enumerate}
+\textit{Note:} The separately trained Revenue-GBR artifact is distinct from this operational formula.
+\par\algorithmend
+\endgroup
+\clearpage
